@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3d0616">
+<title>Naveen &amp; Preethi | Wedding Invitation</title>
+<style>
+:root{
+  --wine:#4a0718;
+  --wine-dark:#21030c;
+  --gold:#e4c078;
+  --gold-light:#fff0cb;
+  --cream:#fff8eb;
+  --ink:#4b2630;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#7d1c35 0%,#3d0616 65%,#21030c 100%);
+  color:var(--cream);
+  font-family:Georgia,'Times New Roman',serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Stage 1: Touch-to-enter cover */
+.cover-stage{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:24px 16px;
+  text-align:center;
+  cursor:pointer;
+  transition:opacity .75s ease, transform .85s ease;
+}
+.cover-stage.entered{
+  opacity:0;
+  transform:scale(1.12);
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+}
+.cover-box{
+  width:min(460px,92vw);
+  padding:52px 26px;
+  border:1.5px solid var(--gold);
+  outline:1px solid rgba(228,192,120,.45);
+  outline-offset:8px;
+  border-radius:220px 220px 24px 24px;
+  background:linear-gradient(180deg,rgba(92,13,36,.65),rgba(33,3,12,.88));
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+.eyebrow{
+  font:11px Arial,sans-serif;
+  letter-spacing:3.5px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+}
+.cover-names{
+  font-size:clamp(40px,9vw,68px);
+  font-weight:normal;
+  margin:14px 0 8px;
+  line-height:1.08;
+  color:#fff3d6;
+}
+.amp{color:var(--gold);font-style:italic}
+.touch-hint{
+  margin-top:26px;
+  display:inline-block;
+  padding:11px 22px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+/* Stage 2: Inside Invitation + Countdown */
+.inside-stage{
+  display:none;
+  opacity:0;
+  transform:scale(.92);
+  transition:opacity .8s ease, transform .8s ease;
+}
+.inside-stage.show{
+  display:block;
+  opacity:1;
+  transform:scale(1);
+}
+.hero-banner{
+  min-height:92vh;
+  min-height:92dvh;
+  display:grid;
+  place-items:center;
+  padding:36px 16px;
+  text-align:center;
+}
+.invite-glide{
+  width:min(640px,94vw);
+  padding:42px 24px;
+  border:1px solid var(--gold);
+  outline:1px solid rgba(228,192,120,.45);
+  outline-offset:7px;
+  background:linear-gradient(160deg,rgba(74,7,24,.78),rgba(28,4,10,.92));
+  box-shadow:0 25px 70px rgba(0,0,0,.55);
+  opacity:0;
+  transform:translateX(90px);
+  transition:opacity .9s ease, transform .95s cubic-bezier(.22,1,.36,1);
+}
+.inside-stage.show .invite-glide{
+  opacity:1;
+  transform:translateX(0);
+}
+.invite-glide h1{
+  font-size:clamp(34px,7.5vw,58px);
+  font-weight:normal;
+  margin:10px 0;
+  color:#fff2d4;
+}
+.date-line{
+  font:13px Arial,sans-serif;
+  letter-spacing:3px;
+  color:#f4dcae;
+  margin:10px 0 22px;
+}
+.countdown-title{
+  font:11px Arial,sans-serif;
+  letter-spacing:2.6px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:12px;
+}
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+.countdown div{
+  min-width:74px;
+  padding:12px 10px;
+  background:rgba(20,3,8,.78);
+  border:1px solid var(--gold);
+  border-radius:8px;
+}
+.countdown strong{display:block;font-size:26px;font-weight:normal;color:#fff4dc}
+.countdown small{font:10px Arial,sans-serif;letter-spacing:1.2px;color:#e7c98f}
+.scroll-btn{
+  display:inline-block;
+  padding:12px 24px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  color:#fff4dc;
+  text-decoration:none;
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  background:rgba(92,13,36,.75);
+}
+
+/* Stage 3: Scroll-triggered video_1.mp4 */
+.video-section{
+  width:min(540px,94vw);
+  margin:0 auto 44px;
+  text-align:center;
+}
+.video-frame{
+  border:2px solid var(--gold);
+  border-radius:16px;
+  overflow:hidden;
+  background:#120407;
+  box-shadow:0 22px 60px rgba(0,0,0,.6);
+}
+.video-frame video{
+  display:block;
+  width:100%;
+  max-height:76vh;
+  object-fit:cover;
+}
+
+/* Full English Details Card */
+.details-section{
+  padding:10px 16px 70px;
+}
+.invite-card{
+  width:min(680px,94vw);
+  margin:0 auto;
+  padding:42px 26px 38px;
+  background:linear-gradient(145deg,#fffaf0,#f1dfbd);
+  color:var(--ink);
+  border:1px solid #d8b36a;
+  outline:1px solid #d8b36a;
+  outline-offset:7px;
+  text-align:center;
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+.invite-card .small{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#956b37}
+.invite-card h2{font-size:clamp(30px,6vw,46px);font-weight:normal;margin:12px 0 8px;color:#6b1029}
+.invite-card .names{font-size:clamp(24px,5vw,38px);line-height:1.25;color:#6b1029}
+.invite-card .date{font-size:24px;color:#94672d;margin:14px 0}
+.invite-card p{line-height:1.7;font-size:15.5px;margin:12px auto;max-width:540px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.box{border:1px solid #d7bd8c;padding:17px 12px;background:#fffdf8}
+.box b{display:block;color:#7b1730;font-size:18px;margin-bottom:7px}
+.box span{font-size:14px;line-height:1.5}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  border:1px solid #9a713b;
+  background:#5c0d24;
+  color:#fff1d0;
+  padding:12px 18px;
+  text-decoration:none;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+.btn:hover{background:#7a1932}
+footer{color:#8a5e2c;margin-top:26px;font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- 1. Touch Cover -->
+<section class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="Enter wedding invitation">
+  <div class="cover-box">
+    <div class="eyebrow">With the blessings of our families</div>
+    <h1 class="cover-names">Naveen <span class="amp">&amp;</span> Preethi</h1>
+    <div class="date-line">09 &middot; 05 &middot; 2027</div>
+    <span class="touch-hint">Touch to Enter</span>
+  </div>
+</section>
+
+<!-- 2. Inside Invitation + Countdown + Scroll Video + Details -->
+<main class="inside-stage" id="insideStage">
+  <section class="hero-banner">
+    <div class="invite-glide">
+      <div class="eyebrow">Together with our families</div>
+      <h1>Wedding Invitation</h1>
+      <div class="date-line">Naveen &amp; Preethi &middot; 09 &middot; 05 &middot; 2027</div>
+
+      <div class="countdown-title">Counting down to our forever</div>
+      <div class="countdown">
+        <div><strong id="days">---</strong><small>DAYS</small></div>
+        <div><strong id="hours">--</strong><small>HOURS</small></div>
+        <div><strong id="minutes">--</strong><small>MINUTES</small></div>
+        <div><strong id="seconds">--</strong><small>SECONDS</small></div>
+      </div>
+
+      <a class="scroll-btn" href="#videoSection">Scroll for Video</a>
+    </div>
+  </section>
+
+  <section class="video-section" id="videoSection">
+    <div class="video-frame">
+      <video id="scrollVideo" src="video_1.mp4" muted playsinline loop preload="metadata"></video>
+    </div>
+  </section>
+
+  <section class="details-section" id="details">
+    <div class="invite-card">
+      <div class="small">Together with our families</div>
+      <h2>Wedding Invitation</h2>
+      <p>With joyful hearts and the blessings of our loved ones,</p>
+      <div class="names">Naveen N. J.<br><span style="font-size:22px;color:#b28a4b">&amp;</span><br>R. Preethi Vinitha</div>
+      <p>request the pleasure of your company as we begin our journey together in the Sacrament of Holy Matrimony.</p>
+      <div class="date">09 &middot; 05 &middot; 2027</div>
+      <div class="small">Sunday &middot; Ernakulam, Kerala</div>
+      <p><strong>The Groom:</strong> Naveen N. J., Son of Late Johnson &amp; Late Grateena, Nedumpillychal House, Kaninadu P.O., Ernakulam</p>
+      <p><strong>The Bride:</strong> R. Preethi Vinitha, Daughter of Mrs. Anne Rajan &amp; Late Irudaya Rajan, Sidco Nagar, Villivakkam, Chennai &ndash; 600049</p>
+
+      <div class="grid">
+        <div class="box"><b>Holy Mass</b><span>11:00 AM<br>St. Joseph the Worker Roman Catholic Church<br>Ambalamugal, Ernakulam</span></div>
+        <div class="box"><b>Reception &amp; Lunch</b><span>1:00 PM<br>Community Hall<br>Karimugal, Ernakulam</span></div>
+      </div>
+
+      <p>We would be honoured by your presence and blessings.</p>
+
+      <div class="actions">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam">CHURCH MAP</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Community+Hall+Karimugal+Ernakulam">RECEPTION MAP</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WHATSAPP RSVP</a>
+        <button class="btn" id="musicBtn" type="button">PLAY MUSIC</button>
+      </div>
+      <footer>With love &middot; Naveen &amp; Preethi</footer>
+    </div>
+  </section>
+</main>
+
+<audio id="music" loop preload="none"><source src="tum-tum.mp3" type="audio/mpeg"></audio>
+
+<script>
+const coverStage = document.getElementById('coverStage');
+const insideStage = document.getElementById('insideStage');
+
+function enterInvitation() {
+  if (coverStage.classList.contains('entered')) return;
+  coverStage.classList.add('entered');
+  insideStage.style.display = 'block';
+  requestAnimationFrame(() => insideStage.classList.add('show'));
+}
+coverStage.addEventListener('click', enterInvitation);
+coverStage.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterInvitation(); }
+});
+
+// Play video_1.mp4 when scrolled into view
+const scrollVideo = document.getElementById('scrollVideo');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) scrollVideo.play().catch(() => {});
+    else scrollVideo.pause();
+  });
+}, { threshold: 0.35 });
+observer.observe(scrollVideo);
+
+// Live countdown
+const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
+function tick() {
+  const d = Math.max(0, wedding - Date.now());
+  document.getElementById('days').textContent = Math.floor(d / 86400000);
+  document.getElementById('hours').textContent = String(Math.floor(d / 3600000) % 24).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(Math.floor(d / 60000) % 60).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(Math.floor(d / 1000) % 60).padStart(2, '0');
+}
+tick();
+setInterval(tick, 1000);
+
+// Music toggle
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.addEventListener('click', async () => {
+  try {
+    if (music.paused) { await music.play(); musicBtn.textContent = 'PAUSE MUSIC'; }
+    else { music.pause(); musicBtn.textContent = 'PLAY MUSIC'; }
+  } catch (e) { musicBtn.textContent = 'ADD MUSIC FILE'; }
+});
+</script>
+</body>
+</html>
