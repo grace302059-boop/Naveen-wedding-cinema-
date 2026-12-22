@@ -206,11 +206,11 @@
       appearance: none;
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 11px 20px;
+      padding: 11px 18px;
       background: linear-gradient(135deg, #871c37, #4a0718);
       color: #fff4dc;
       font: 500 11.5px/1 Arial, sans-serif;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
@@ -263,7 +263,7 @@
     }
 
     .person-stage {
-      width: min(680px, 94vw);
+      width: min(700px, 94vw);
       height: min(700px, 88dvh);
       border-radius: 22px;
       border: 1.5px solid var(--gold);
@@ -271,15 +271,15 @@
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
       padding: 16px;
       display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr;
-      gap: 14px;
+      grid-template-columns: 1fr 0fr;
+      gap: 0;
       align-items: center;
       overflow: hidden;
-      transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), gap 0.95s ease;
     }
     .person-stage.split {
       grid-template-columns: 0.92fr 1.18fr;
+      gap: 14px;
     }
 
     .photo-box {
@@ -306,20 +306,22 @@
     }
 
     .details-panel {
-      display: none;
+      display: flex;
       flex-direction: column;
       justify-content: center;
       text-align: left;
       padding: 12px 10px;
+      min-width: 0;
       opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
       transform: translateX(48px);
-      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
     }
     .person-stage.split .details-panel {
-      display: flex;
-    }
-    .details-panel.reveal {
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateX(0);
     }
 
@@ -429,16 +431,20 @@
     }
 
     @media (max-width: 640px) {
+      .person-stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 0fr;
+      }
       .person-stage.split {
         grid-template-columns: 1fr;
-        grid-template-rows: 0.95fr 1.05fr;
+        grid-template-rows: 0.92fr 1.08fr;
       }
       .details-panel {
         text-align: center;
         align-items: center;
         transform: translateY(40px);
       }
-      .details-panel.reveal {
+      .person-stage.split .details-panel {
         transform: translateY(0);
       }
     }
@@ -476,6 +482,7 @@
 
         <div class="actions">
           <button class="btn" id="reminderBtn" type="button">Set Reminder</button>
+          <button class="btn secondary" id="icsBtn" type="button">Add to Calendar</button>
           <button class="btn secondary" id="toGroomBtn" type="button">Next Page &rarr;</button>
         </div>
         <div class="reminder-status" id="reminderStatus"></div>
@@ -577,8 +584,6 @@
 
     const groomStage = document.getElementById('groomStage');
     const brideStage = document.getElementById('brideStage');
-    const groomDetails = document.getElementById('groomDetails');
-    const brideDetails = document.getElementById('brideDetails');
 
     const toGroomBtn = document.getElementById('toGroomBtn');
     const backCountdownBtn = document.getElementById('backCountdownBtn');
@@ -589,14 +594,13 @@
     const backStartBtn = document.getElementById('backStartBtn');
 
     const reminderBtn = document.getElementById('reminderBtn');
+    const icsBtn = document.getElementById('icsBtn');
     const reminderStatus = document.getElementById('reminderStatus');
     const music = document.getElementById('music');
 
     let pressShown = false;
-    let groomTimer1 = null;
-    let groomTimer2 = null;
-    let brideTimer1 = null;
-    let brideTimer2 = null;
+    let groomTimer = null;
+    let brideTimer = null;
 
     function showPressButton() {
       if (!pressShown) {
@@ -605,18 +609,31 @@
       }
     }
 
-    function resetGroomAnim() {
-      clearTimeout(groomTimer1);
-      clearTimeout(groomTimer2);
+    function openGroomPage() {
+      clearTimeout(groomTimer);
       groomStage.classList.remove('split');
-      groomDetails.classList.remove('reveal');
+      pageCountdown.classList.add('flipped');
+      pageGroom.classList.remove('flipped');
+      pageGroom.classList.add('active');
+      groomTimer = setTimeout(() => {
+        groomStage.classList.add('split');
+      }, 1100);
     }
 
-    function resetBrideAnim() {
-      clearTimeout(brideTimer1);
-      clearTimeout(brideTimer2);
+    function openBridePage() {
+      clearTimeout(brideTimer);
       brideStage.classList.remove('split');
-      brideDetails.classList.remove('reveal');
+      pageGroom.classList.add('flipped');
+      pageBride.classList.remove('flipped');
+      pageBride.classList.add('active');
+      brideTimer = setTimeout(() => {
+        brideStage.classList.add('split');
+      }, 1100);
+    }
+
+    function openVenuePage() {
+      pageBride.classList.add('flipped');
+      pageVenue.classList.add('active');
     }
 
     surpriseBtn.addEventListener('click', () => {
@@ -638,78 +655,63 @@
 
     mainVideo.addEventListener('ended', showPressButton);
 
-    // Page 1 -> Page 2 (Countdown)
+    // Page 1 -> Page 2
     pressBtn.addEventListener('click', () => {
       pressBtn.classList.remove('show');
       pageVideo.classList.add('flipped');
       pageCountdown.classList.add('active');
     });
 
-    // Page 2 -> Page 3 (Groom's Family)
-    toGroomBtn.addEventListener('click', () => {
-      resetGroomAnim();
-      pageCountdown.classList.add('flipped');
-      pageGroom.classList.remove('flipped');
-      pageGroom.classList.add('active');
+    // Page navigation
+    toGroomBtn.addEventListener('click', openGroomPage);
 
-      groomTimer1 = setTimeout(() => {
-        groomStage.classList.add('split');
-        groomTimer2 = setTimeout(() => {
-          groomDetails.classList.add('reveal');
-        }, 260);
-      }, 1500);
-    });
-
-    // Page 3 -> Page 2
     backCountdownBtn.addEventListener('click', () => {
-      resetGroomAnim();
+      clearTimeout(groomTimer);
+      groomStage.classList.remove('split');
       pageGroom.classList.remove('active');
       pageCountdown.classList.remove('flipped');
     });
 
-    // Page 3 -> Page 4 (Bride's Family)
-    toBrideBtn.addEventListener('click', () => {
-      resetBrideAnim();
-      pageGroom.classList.add('flipped');
-      pageBride.classList.remove('flipped');
-      pageBride.classList.add('active');
+    toBrideBtn.addEventListener('click', openBridePage);
 
-      brideTimer1 = setTimeout(() => {
-        brideStage.classList.add('split');
-        brideTimer2 = setTimeout(() => {
-          brideDetails.classList.add('reveal');
-        }, 260);
-      }, 1500);
-    });
-
-    // Page 4 -> Page 3
     backGroomBtn.addEventListener('click', () => {
-      resetBrideAnim();
+      clearTimeout(brideTimer);
+      brideStage.classList.remove('split');
       pageBride.classList.remove('active');
       pageGroom.classList.remove('flipped');
     });
 
-    // Page 4 -> Page 5 (Venue & RSVP)
-    toVenueBtn.addEventListener('click', () => {
-      pageBride.classList.add('flipped');
-      pageVenue.classList.add('active');
-    });
+    toVenueBtn.addEventListener('click', openVenuePage);
 
-    // Page 5 -> Page 4
     backBrideBtn.addEventListener('click', () => {
       pageVenue.classList.remove('active');
       pageBride.classList.remove('flipped');
     });
 
-    // Page 5 -> Page 2 (Countdown)
     backStartBtn.addEventListener('click', () => {
-      resetBrideAnim();
-      resetGroomAnim();
+      clearTimeout(groomTimer);
+      clearTimeout(brideTimer);
+      groomStage.classList.remove('split');
+      brideStage.classList.remove('split');
       pageVenue.classList.remove('active');
       pageBride.classList.remove('active', 'flipped');
       pageGroom.classList.remove('active', 'flipped');
       pageCountdown.classList.remove('flipped');
     });
+
+    // Touch / swipe on Page 5 (outside buttons/links) turns back to Page 4
+    let touchStartX = 0;
+    pageVenue.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    pageVenue.addEventListener('touchend', (e) => {
+      if (e.target.closest('a, button')) return;
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 40) {
+        pageVenue.classList.remove('active');
+        pageBride.classList.remove('flipped');
+      }
+    }, { passive: true });
 
     // Countdown to May 9, 2027, 11:00 AM IST
     const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
@@ -722,6 +724,34 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    // Calendar (.ics) download
+    icsBtn.addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Naveen & Preethi Wedding//EN',
+        'BEGIN:VEVENT',
+        'UID:naveen-preethi-20270509@wedding',
+        'DTSTAMP:20261222T115700Z',
+        'DTSTART:20270509T053000Z',
+        'DTEND:20270509T093000Z',
+        'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
+        'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Naveen-Preethi-Wedding-2027-05-09.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      reminderStatus.textContent = 'Calendar event downloaded for 09 May 2027, 11:00 AM';
+    });
 
     // Reminder state
     const reminderText = 'Reminder: Naveen & Preethi Wedding on 09 May 2027 at 11:00 AM';
