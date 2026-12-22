@@ -81,7 +81,7 @@
 
     /* Page 1: Video */
     .page-video {
-      z-index: 2;
+      z-index: 5;
       background: #000;
     }
     .page-video video {
@@ -96,13 +96,13 @@
       pointer-events: none;
     }
 
-    /* Press Button (appears only near video ending) */
+    /* Press Button */
     .press-btn {
       position: fixed;
       left: 50%;
       bottom: 34px;
       transform: translateX(-50%) translateY(14px);
-      z-index: 10;
+      z-index: 40;
       appearance: none;
       border: 1.5px solid var(--gold);
       border-radius: 999px;
@@ -126,9 +126,9 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Page 2: Countdown Only */
+    /* Page 2: Countdown */
     .page-countdown {
-      z-index: 1;
+      z-index: 4;
       display: grid;
       place-items: center;
       padding: 24px 16px;
@@ -139,14 +139,18 @@
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
     }
     .page-countdown.active {
-      z-index: 3;
       opacity: 1;
       transform: translateX(0);
+    }
+    .page-countdown.flipped {
+      transform: rotateY(-135deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .card {
       width: min(560px, 94vw);
-      padding: 40px 22px 36px;
+      padding: 36px 22px 32px;
       border-radius: 22px;
       border: 1.5px solid var(--gold);
       outline: 1px solid rgba(217, 181, 109, 0.4);
@@ -202,13 +206,241 @@
       appearance: none;
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 13px 26px;
+      padding: 11px 20px;
       background: linear-gradient(135deg, #871c37, #4a0718);
       color: #fff4dc;
-      font: 500 12px/1 Arial, sans-serif;
-      letter-spacing: 1.8px;
+      font: 500 11.5px/1 Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn.secondary {
+      background: rgba(24, 3, 9, 0.78);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reminder-status {
+      margin-top: 14px;
+      min-height: 20px;
+      font: 12px/1.4 Arial, sans-serif;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* Shared Detail Pages (Page 3 Groom & Page 4 Bride) */
+    .page-person {
+      display: grid;
+      place-items: center;
+      padding: 18px 14px;
+      background: radial-gradient(circle at top, #5c0d24 0%, #2b040f 65%, #160107 100%);
+      text-align: center;
+      opacity: 0;
+      transform: translateX(36px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+    .page-groom { z-index: 3; }
+    .page-bride { z-index: 2; }
+
+    .page-person.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .page-groom.active { z-index: 6; }
+    .page-bride.active { z-index: 7; }
+
+    .page-person.flipped {
+      transform: rotateY(-135deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .person-stage {
+      width: min(680px, 94vw);
+      height: min(700px, 88dvh);
+      border-radius: 22px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.88), rgba(28, 4, 10, 0.96));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      gap: 14px;
+      align-items: center;
+      overflow: hidden;
+      transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .person-stage.split {
+      grid-template-columns: 0.92fr 1.18fr;
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 181, 109, 0.55);
+      background: #1b030a;
+    }
+
+    .person-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transform: scale(1.05);
+      transition: transform 1.2s ease;
+    }
+    .person-stage.split .person-photo {
+      transform: scale(1);
+    }
+
+    .details-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      padding: 12px 10px;
+      opacity: 0;
+      transform: translateX(48px);
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .person-stage.split .details-panel {
+      display: flex;
+    }
+    .details-panel.reveal {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .person-tag {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .person-name {
+      font-size: clamp(24px, 5vw, 34px);
+      color: #fff3d6;
+      margin: 0 0 8px;
+      font-weight: normal;
+      line-height: 1.15;
+    }
+    .person-parents {
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 14.5px;
+      margin: 0 0 10px;
+    }
+    .person-address {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--cream);
+      margin: 0 0 18px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .back-link {
+      appearance: none;
+      background: none;
+      border: none;
+      color: #f4dcae;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Page 5: Venues, Locations & WhatsApp RSVP */
+    .page-venue {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 18px 14px;
+      background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 62%, #21030c 100%);
+      text-align: center;
+      opacity: 0;
+      transform: translateX(36px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      overflow-y: auto;
+    }
+    .page-venue.active {
+      z-index: 8;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .venue-card {
+      width: min(580px, 94vw);
+      padding: 28px 20px 24px;
+      border-radius: 22px;
+      border: 1.5px solid var(--gold);
+      outline: 1px solid rgba(217, 181, 109, 0.4);
+      outline-offset: 6px;
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.9), rgba(28, 4, 10, 0.97));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .venue-box {
+      border: 1px solid rgba(217, 181, 109, 0.45);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin: 14px 0;
+      background: rgba(18, 2, 7, 0.52);
+    }
+    .venue-box h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: normal;
+      color: var(--gold-light);
+    }
+    .venue-box p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--cream);
+    }
+    .rsvp-note {
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      margin: 12px 0 10px;
+    }
+
+    @media (max-width: 640px) {
+      .person-stage.split {
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.95fr 1.05fr;
+      }
+      .details-panel {
+        text-align: center;
+        align-items: center;
+        transform: translateY(40px);
+      }
+      .details-panel.reveal {
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
@@ -226,10 +458,10 @@
       <video id="mainVideo" src="video.mp4" playsinline preload="auto"></video>
     </section>
 
-    <!-- Press Button (appears near ending) -->
+    <!-- Press Button -->
     <button class="press-btn" id="pressBtn" type="button">Press</button>
 
-    <!-- Page 2: Countdown Only -->
+    <!-- Page 2: Countdown -->
     <section class="page page-countdown" id="pageCountdown" aria-label="Wedding countdown">
       <div class="card">
         <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
@@ -242,7 +474,87 @@
           <div><strong id="seconds">--</strong><small>SEC</small></div>
         </div>
 
-        <button class="btn" id="saveDateBtn" type="button">Save Date</button>
+        <div class="actions">
+          <button class="btn" id="reminderBtn" type="button">Set Reminder</button>
+          <button class="btn secondary" id="toGroomBtn" type="button">Next Page &rarr;</button>
+        </div>
+        <div class="reminder-status" id="reminderStatus"></div>
+      </div>
+    </section>
+
+    <!-- Page 3: Groom Photo -> Shifts Beside Groom Details -->
+    <section class="page page-person page-groom" id="pageGroom" aria-label="Groom details">
+      <div class="person-stage" id="groomStage">
+        <div class="photo-box">
+          <img class="person-photo" src="56404.gif" alt="Groom sister family" />
+        </div>
+        <div class="details-panel" id="groomDetails">
+          <div class="person-tag">The Groom</div>
+          <h2 class="person-name">Naveen N. J.</h2>
+          <p class="person-parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
+          <p class="person-address">
+            Nedumpillychal House, Peechingachira - Kollampady Road,<br />
+            Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam
+          </p>
+          <div class="nav-row">
+            <button class="back-link" id="backCountdownBtn" type="button">&larr; Back</button>
+            <button class="btn" id="toBrideBtn" type="button">Next Page &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Bride GIF -> Shifts Beside Bride Details -->
+    <section class="page page-person page-bride" id="pageBride" aria-label="Bride details">
+      <div class="person-stage" id="brideStage">
+        <div class="photo-box">
+          <img class="person-photo" src="56403.gif" alt="Bride brother and sister" />
+        </div>
+        <div class="details-panel" id="brideDetails">
+          <div class="person-tag">The Bride</div>
+          <h2 class="person-name">R. Preethi Vinitha</h2>
+          <p class="person-parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
+          <p class="person-address">
+            9/250 B' Type, 48th Street, Sidco Nagar,<br />
+            Villivakkam, Chennai &ndash; 600049, Tamil Nadu
+          </p>
+          <div class="nav-row">
+            <button class="back-link" id="backGroomBtn" type="button">&larr; Back</button>
+            <button class="btn" id="toVenueBtn" type="button">Next Page &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Church, Auditorium, Locations & WhatsApp RSVP -->
+    <section class="page page-venue" id="pageVenue" aria-label="Venue and RSVP">
+      <div class="venue-card">
+        <div class="person-tag">Save The Moment</div>
+        <h2 class="person-name" style="margin-bottom:4px;">Venue &amp; RSVP</h2>
+        <div class="date-sub" style="margin-bottom:14px;">Sunday &middot; 09 May 2027</div>
+
+        <div class="venue-box">
+          <h3>Holy Mass &middot; 11:00 AM</h3>
+          <p>St. Joseph the Worker Roman Catholic Church<br />Ambalamugal, Ernakulam</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam">Church Location</a>
+        </div>
+
+        <div class="venue-box">
+          <h3>Reception &amp; Lunch &middot; 1:00 PM</h3>
+          <p>Community Hall<br />Karimugal, Ernakulam</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Community+Hall+Karimugal+Ernakulam">Auditorium Location</a>
+        </div>
+
+        <div class="rsvp-note">WhatsApp RSVP</div>
+        <div class="actions">
+          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp: 8138089609</a>
+          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp: 9946575299</a>
+        </div>
+
+        <div class="nav-row">
+          <button class="back-link" id="backBrideBtn" type="button">&larr; Back</button>
+          <button class="back-link" id="backStartBtn" type="button">Countdown</button>
+        </div>
       </div>
     </section>
   </main>
@@ -256,18 +568,55 @@
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
     const pressBtn = document.getElementById('pressBtn');
+
     const pageVideo = document.getElementById('pageVideo');
     const pageCountdown = document.getElementById('pageCountdown');
-    const saveDateBtn = document.getElementById('saveDateBtn');
+    const pageGroom = document.getElementById('pageGroom');
+    const pageBride = document.getElementById('pageBride');
+    const pageVenue = document.getElementById('pageVenue');
+
+    const groomStage = document.getElementById('groomStage');
+    const brideStage = document.getElementById('brideStage');
+    const groomDetails = document.getElementById('groomDetails');
+    const brideDetails = document.getElementById('brideDetails');
+
+    const toGroomBtn = document.getElementById('toGroomBtn');
+    const backCountdownBtn = document.getElementById('backCountdownBtn');
+    const toBrideBtn = document.getElementById('toBrideBtn');
+    const backGroomBtn = document.getElementById('backGroomBtn');
+    const toVenueBtn = document.getElementById('toVenueBtn');
+    const backBrideBtn = document.getElementById('backBrideBtn');
+    const backStartBtn = document.getElementById('backStartBtn');
+
+    const reminderBtn = document.getElementById('reminderBtn');
+    const reminderStatus = document.getElementById('reminderStatus');
     const music = document.getElementById('music');
 
     let pressShown = false;
+    let groomTimer1 = null;
+    let groomTimer2 = null;
+    let brideTimer1 = null;
+    let brideTimer2 = null;
 
     function showPressButton() {
       if (!pressShown) {
         pressShown = true;
         pressBtn.classList.add('show');
       }
+    }
+
+    function resetGroomAnim() {
+      clearTimeout(groomTimer1);
+      clearTimeout(groomTimer2);
+      groomStage.classList.remove('split');
+      groomDetails.classList.remove('reveal');
+    }
+
+    function resetBrideAnim() {
+      clearTimeout(brideTimer1);
+      clearTimeout(brideTimer2);
+      brideStage.classList.remove('split');
+      brideDetails.classList.remove('reveal');
     }
 
     surpriseBtn.addEventListener('click', () => {
@@ -280,7 +629,6 @@
       });
     });
 
-    // Show "Press" button in the last 1.5 seconds of the video
     mainVideo.addEventListener('timeupdate', () => {
       if (!mainVideo.duration || !isFinite(mainVideo.duration)) return;
       if (mainVideo.duration - mainVideo.currentTime <= 1.5) {
@@ -290,11 +638,77 @@
 
     mainVideo.addEventListener('ended', showPressButton);
 
-    // Turn book page to countdown only
+    // Page 1 -> Page 2 (Countdown)
     pressBtn.addEventListener('click', () => {
       pressBtn.classList.remove('show');
       pageVideo.classList.add('flipped');
       pageCountdown.classList.add('active');
+    });
+
+    // Page 2 -> Page 3 (Groom)
+    toGroomBtn.addEventListener('click', () => {
+      resetGroomAnim();
+      pageCountdown.classList.add('flipped');
+      pageGroom.classList.remove('flipped');
+      pageGroom.classList.add('active');
+
+      groomTimer1 = setTimeout(() => {
+        groomStage.classList.add('split');
+        groomTimer2 = setTimeout(() => {
+          groomDetails.classList.add('reveal');
+        }, 260);
+      }, 1500);
+    });
+
+    // Page 3 -> Page 2
+    backCountdownBtn.addEventListener('click', () => {
+      resetGroomAnim();
+      pageGroom.classList.remove('active');
+      pageCountdown.classList.remove('flipped');
+    });
+
+    // Page 3 -> Page 4 (Bride)
+    toBrideBtn.addEventListener('click', () => {
+      resetBrideAnim();
+      pageGroom.classList.add('flipped');
+      pageBride.classList.remove('flipped');
+      pageBride.classList.add('active');
+
+      brideTimer1 = setTimeout(() => {
+        brideStage.classList.add('split');
+        brideTimer2 = setTimeout(() => {
+          brideDetails.classList.add('reveal');
+        }, 260);
+      }, 1500);
+    });
+
+    // Page 4 -> Page 3
+    backGroomBtn.addEventListener('click', () => {
+      resetBrideAnim();
+      pageBride.classList.remove('active');
+      pageGroom.classList.remove('flipped');
+    });
+
+    // Page 4 -> Page 5 (Venue & RSVP)
+    toVenueBtn.addEventListener('click', () => {
+      pageBride.classList.add('flipped');
+      pageVenue.classList.add('active');
+    });
+
+    // Page 5 -> Page 4
+    backBrideBtn.addEventListener('click', () => {
+      pageVenue.classList.remove('active');
+      pageBride.classList.remove('flipped');
+    });
+
+    // Page 5 -> Page 2 (Countdown)
+    backStartBtn.addEventListener('click', () => {
+      resetBrideAnim();
+      resetGroomAnim();
+      pageVenue.classList.remove('active');
+      pageBride.classList.remove('active', 'flipped');
+      pageGroom.classList.remove('active', 'flipped');
+      pageCountdown.classList.remove('flipped');
     });
 
     // Countdown to May 9, 2027, 11:00 AM IST
@@ -309,32 +723,35 @@
     tick();
     setInterval(tick, 1000);
 
-    // Save Date (.ics file)
-    saveDateBtn.addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Naveen & Preethi Wedding//EN',
-        'BEGIN:VEVENT',
-        'UID:naveen-preethi-20270509@wedding',
-        'DTSTAMP:20261222T100000Z',
-        'DTSTART:20270509T053000Z',
-        'DTEND:20270509T093000Z',
-        'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
-        'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+    // Reminder state
+    const reminderText = 'Reminder: Naveen & Preethi Wedding on 09 May 2027 at 11:00 AM';
+    if (localStorage.getItem('weddingReminderSet') === '1') {
+      reminderBtn.textContent = 'Reminder Set';
+      reminderStatus.textContent = reminderText;
+    }
 
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Naveen-Preethi-Wedding-2027-05-09.ics';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+    reminderBtn.addEventListener('click', async () => {
+      localStorage.setItem('weddingReminderSet', '1');
+      reminderBtn.textContent = 'Reminder Set';
+      reminderStatus.textContent = reminderText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(reminderText).catch(() => {});
+      }
+
+      if ('Notification' in window) {
+        try {
+          let permission = Notification.permission;
+          if (permission === 'default') {
+            permission = await Notification.requestPermission();
+          }
+          if (permission === 'granted') {
+            new Notification('Wedding Reminder Set', {
+              body: 'Naveen & Preethi — 09 May 2027 at 11:00 AM'
+            });
+          }
+        } catch (e) {}
+      }
     });
   </script>
 </body>
