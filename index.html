@@ -89,6 +89,51 @@
       display: block;
     }
 
+    /* Fullscreen Direct Family Pages (No box) */
+    .page-full {
+      padding: 0;
+      background: #140107;
+    }
+    .full-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transform: scale(1.04);
+      transition: transform 1.8s ease;
+    }
+    .page-full.overlay-open .full-photo {
+      transform: scale(1);
+    }
+    .full-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 1, 7, 0.92) 0%,
+        rgba(33, 3, 12, 0.52) 38%,
+        rgba(20, 1, 7, 0.05) 72%
+      );
+      pointer-events: none;
+    }
+    .direct-details {
+      position: relative;
+      z-index: 2;
+      align-self: flex-end;
+      width: min(640px, 94vw);
+      padding: 0 12px 34px;
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-full.overlay-open .direct-details {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .press-btn {
       position: fixed;
       left: 50%;
@@ -157,84 +202,34 @@
       color: var(--gold-light);
     }
 
-    /* Family Photo + Details */
-    .person-box {
-      width: min(740px, 95vw);
-      height: min(680px, 88dvh);
-      border-radius: 22px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(165deg, rgba(74, 7, 24, 0.92), rgba(28, 4, 10, 0.98));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
-      padding: 14px;
-      display: flex;
-      gap: 0;
-      overflow: hidden;
-    }
-
-    .photo-wrap {
-      width: 100%;
-      height: 100%;
-      flex: 0 0 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(217, 181, 109, 0.55);
-      transition: flex-basis 0.8s cubic-bezier(0.22, 1, 0.36, 1), width 0.8s ease;
-    }
-    .person-box.split .photo-wrap {
-      flex: 0 0 46%;
-      width: 46%;
-    }
-    .photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .details-wrap {
-      width: 0;
-      flex: 0 0 0;
-      opacity: 0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: left;
-      padding: 0;
-      transition: flex-basis 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.25s, padding 0.6s ease;
-    }
-    .person-box.split .details-wrap {
-      flex: 1 1 54%;
-      width: auto;
-      opacity: 1;
-      padding: 14px 18px;
-    }
-
     .tag {
       font: 11px Arial, sans-serif;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold-light);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
     .person-name {
-      font-size: clamp(22px, 5vw, 32px);
+      font-size: clamp(26px, 6vw, 38px);
       font-weight: normal;
-      color: #fff3d6;
-      margin: 0 0 8px;
+      color: #fff6e2;
+      margin: 0 0 6px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
     }
     .parents {
       font-style: italic;
       color: var(--gold-light);
-      font-size: 14.5px;
-      margin: 0 0 10px;
+      font-size: 15px;
+      margin: 0 0 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .address {
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.55;
       color: var(--cream);
       margin: 0 0 16px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     /* Venue & Auto Gallery */
@@ -275,9 +270,7 @@
       object-position: center top;
       display: block;
     }
-    .gallery-stage img {
-      transition: opacity 0.6s ease;
-    }
+    .gallery-stage img { transition: opacity 0.6s ease; }
     .gallery-caption {
       font: 12px Arial, sans-serif;
       letter-spacing: 1.8px;
@@ -344,12 +337,12 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .nav-row { margin-top: 14px; }
+    .nav-row { margin-top: 10px; }
 
     .btn {
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       background: linear-gradient(135deg, #871c37, #4a0718);
       color: #fff4dc;
       font: 500 11px/1 Arial, sans-serif;
@@ -380,11 +373,6 @@
     }
 
     @media (max-width: 640px) {
-      .person-box { flex-direction: column; }
-      .photo-wrap { flex: 0 0 100%; width: 100%; height: 100%; }
-      .person-box.split .photo-wrap { flex: 0 0 48%; width: 100%; height: 48%; }
-      .details-wrap { width: 100%; flex: 0 0 0; text-align: center; align-items: center; }
-      .person-box.split .details-wrap { flex: 1 1 52%; padding: 12px 8px 4px; }
       .combined-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -423,46 +411,40 @@
       </div>
     </section>
 
-    <!-- Page 3: Groom Family -->
-    <section class="page" id="page3">
-      <div class="person-box" id="groomBox">
-        <div class="photo-wrap">
-          <img src="56404.gif" alt="Groom's family" />
-        </div>
-        <div class="details-wrap">
-          <div class="tag">Groom&apos;s Family</div>
-          <h2 class="person-name">Naveen N. J.</h2>
-          <p class="parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
-          <p class="address">
-            Nedumpillychal House, Peechingachira - Kollampady Road,<br />
-            Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam
-          </p>
-          <div class="nav-row">
-            <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
-            <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
-          </div>
+    <!-- Page 3: Fullscreen Groom Family + Direct Details -->
+    <section class="page page-full" id="page3">
+      <img class="full-photo" src="56404.gif" alt="Groom's family" />
+      <div class="full-fade"></div>
+      <div class="direct-details">
+        <div class="tag">Groom&apos;s Family</div>
+        <h2 class="person-name">Naveen N. J.</h2>
+        <p class="parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
+        <p class="address">
+          Nedumpillychal House, Peechingachira - Kollampady Road,<br />
+          Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam
+        </p>
+        <div class="nav-row">
+          <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
+          <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- Page 4: Bride Family -->
-    <section class="page" id="page4">
-      <div class="person-box" id="brideBox">
-        <div class="photo-wrap">
-          <img src="56403.gif" alt="Bride's family" />
-        </div>
-        <div class="details-wrap">
-          <div class="tag">Bride&apos;s Family</div>
-          <h2 class="person-name">R. Preethi Vinitha</h2>
-          <p class="parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
-          <p class="address">
-            9/250 B' Type, 48th Street, Sidco Nagar,<br />
-            Villivakkam, Chennai &ndash; 600049, Tamil Nadu
-          </p>
-          <div class="nav-row">
-            <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
-            <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
-          </div>
+    <!-- Page 4: Fullscreen Bride Family + Direct Details -->
+    <section class="page page-full" id="page4">
+      <img class="full-photo" src="56403.gif" alt="Bride's family" />
+      <div class="full-fade"></div>
+      <div class="direct-details">
+        <div class="tag">Bride&apos;s Family</div>
+        <h2 class="person-name">R. Preethi Vinitha</h2>
+        <p class="parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
+        <p class="address">
+          9/250 B' Type, 48th Street, Sidco Nagar,<br />
+          Villivakkam, Chennai &ndash; 600049, Tamil Nadu
+        </p>
+        <div class="nav-row">
+          <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
+          <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
         </div>
       </div>
     </section>
@@ -568,13 +550,12 @@
     const mainVideo = document.getElementById('mainVideo');
     const closingVideo = document.getElementById('closingVideo');
     const pressBtn = document.getElementById('pressBtn');
-    const groomBox = document.getElementById('groomBox');
-    const brideBox = document.getElementById('brideBox');
+    const page3 = document.getElementById('page3');
+    const page4 = document.getElementById('page4');
     const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
-    let groomTimer = null;
-    let brideTimer = null;
+    let fullTimer = null;
     let galleryTimer = null;
     let autoCloseTimer = null;
 
@@ -627,25 +608,23 @@
     }
 
     function goPage(num) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page' + num).classList.add('active');
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active', 'overlay-open');
+      });
+      const target = document.getElementById('page' + num);
+      target.classList.add('active');
       pressBtn.classList.remove('show');
       closeStage.classList.remove('show');
 
-      clearTimeout(groomTimer);
-      clearTimeout(brideTimer);
+      clearTimeout(fullTimer);
       clearTimeout(galleryTimer);
       clearTimeout(autoCloseTimer);
 
       closingVideo.pause();
       closingVideo.onended = null;
 
-      if (num === 3) {
-        groomBox.classList.remove('split');
-        groomTimer = setTimeout(() => groomBox.classList.add('split'), 1000);
-      } else if (num === 4) {
-        brideBox.classList.remove('split');
-        brideTimer = setTimeout(() => brideBox.classList.add('split'), 1000);
+      if (num === 3 || num === 4) {
+        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 1050);
       } else if (num === 6) {
         startAutoGallery();
       } else if (num === 7) {
