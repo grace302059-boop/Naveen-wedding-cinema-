@@ -71,7 +71,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 16px 16px 82px;
       background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 65%, #21030c 100%);
       text-align: center;
       overflow-y: auto;
@@ -111,7 +111,7 @@
     /* Cards */
     .card, .venue-card {
       width: min(580px, 94vw);
-      padding: 30px 20px;
+      padding: 28px 20px;
       border-radius: 22px;
       border: 1.5px solid var(--gold);
       background: linear-gradient(165deg, rgba(74, 7, 24, 0.92), rgba(28, 4, 10, 0.98));
@@ -157,16 +157,19 @@
       color: var(--gold-light);
     }
 
-    /* Page 3 & 4: Framed Family GIFs with details shifted right inside golden frame */
+    /* Page 3 & 4: Compact Family GIFs + Shifted Larger Details */
     .page-frame {
-      padding: 0;
-      background: #1a0208;
+      padding: 14px 12px 82px;
+      background: radial-gradient(circle at center, #3b0514 0%, #160107 100%);
+      flex-direction: column;
     }
     .frame-canvas {
       position: relative;
-      width: min(460px, 100vw);
-      height: 100dvh;
+      width: min(390px, 94vw);
+      height: min(640px, 76dvh);
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
     }
     .frame-canvas img {
       width: 100%;
@@ -177,10 +180,10 @@
     }
     .frame-details {
       position: absolute;
-      top: 24%;
-      right: 3.5%;
-      width: 48%;
-      max-height: 52%;
+      top: 21%;
+      right: 1.5%;
+      width: 53%;
+      max-height: 58%;
       padding: 10px 8px;
       display: flex;
       flex-direction: column;
@@ -188,7 +191,7 @@
       align-items: center;
       text-align: center;
       opacity: 0;
-      transform: translateX(24px) scale(0.96);
+      transform: translateX(30px) scale(0.96);
       transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .page-frame.overlay-open .frame-details {
@@ -196,33 +199,47 @@
       transform: translateX(0) scale(1);
     }
     .frame-details .tag {
-      font-size: 9px;
+      font-size: 10.5px;
       letter-spacing: 1.8px;
-      margin-bottom: 3px;
-    }
-    .frame-details .person-name {
-      font-size: clamp(15px, 3.8vw, 21px);
-      line-height: 1.15;
       margin-bottom: 4px;
     }
+    .frame-details .person-name {
+      font-size: clamp(19px, 4.8vw, 26px);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
     .frame-details .parents {
-      font-size: 10.5px;
-      line-height: 1.3;
-      margin-bottom: 5px;
+      font-size: clamp(12px, 3vw, 14px);
+      line-height: 1.35;
+      margin-bottom: 6px;
     }
     .frame-details .address {
-      font-size: 9.8px;
-      line-height: 1.35;
-      margin-bottom: 8px;
+      font-size: clamp(11.5px, 2.8vw, 13.5px);
+      line-height: 1.4;
+      margin-bottom: 0;
     }
-    .frame-details .btn {
-      padding: 7px 12px;
-      font-size: 9.5px;
+
+    /* Universal Bottom Back / Next Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: min(440px, 92vw);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 181, 109, 0.55);
+      background: rgba(24, 3, 9, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
-    .frame-details .back-link {
-      font-size: 9.5px;
-      letter-spacing: 1.2px;
-    }
+    .bottom-nav.show { display: flex; }
 
     .tag {
       font: 11px Arial, sans-serif;
@@ -277,7 +294,7 @@
     .gallery-stage {
       position: relative;
       width: 100%;
-      height: min(390px, 52dvh);
+      height: min(370px, 49dvh);
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(217, 181, 109, 0.65);
@@ -297,20 +314,20 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--gold-light);
-      margin: 6px 0 14px;
+      margin: 6px 0 8px;
     }
 
-    /* Page 7: Smaller/Balanced 56552.gif + Dark Vignette + Centered Animated Invite + Touch */
+    /* Page 7: Balanced 56552.gif + Dark Vignette + Centered Animated Invite + Touch */
     .page-last-gif {
-      padding: 18px 14px;
+      padding: 18px 14px 82px;
       background: radial-gradient(circle at center, #3b0514 0%, #160107 100%);
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .last-gif-wrap {
       position: relative;
       width: min(520px, 92vw);
-      height: min(440px, 60dvh);
+      height: min(440px, 58dvh);
       border-radius: 20px;
       border: 1.5px solid var(--gold);
       overflow: hidden;
@@ -359,17 +376,17 @@
     .touch-btn {
       border: 1.5px solid var(--gold);
       border-radius: 999px;
-      padding: 14px 38px;
+      padding: 13px 34px;
       background: linear-gradient(135deg, #871c37, #4a0718);
       color: var(--gold-light);
-      font: 600 13px/1 Arial, sans-serif;
+      font: 600 12.5px/1 Arial, sans-serif;
       letter-spacing: 3px;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
-    /* Close Overlay */
+    /* Envelope Closing Overlay */
     .close-stage {
       position: fixed;
       inset: 0;
@@ -381,28 +398,87 @@
       text-align: center;
       background: radial-gradient(circle at center, #3b0514 0%, #140107 100%);
       opacity: 0;
-      transition: opacity 1s ease;
+      transition: opacity 0.9s ease;
     }
     .close-stage.show {
       display: flex;
       opacity: 1;
     }
 
+    .envelope {
+      position: relative;
+      width: min(420px, 90vw);
+      height: 270px;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(165deg, #6b1128, #2b040f);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 155px;
+      background: linear-gradient(180deg, #8e1d3b, #4a0718);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1.5px solid var(--gold);
+      transform-origin: top center;
+      transform: rotateX(165deg);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .close-stage.sealed .envelope-flap {
+      transform: rotateX(0deg);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 35% 35%, #b8294d, #4a0718 75%);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transition: opacity 0.6s ease 0.55s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .close-stage.sealed .wax-seal {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .envelope-content {
+      position: relative;
+      z-index: 2;
+      margin-top: 46px;
+    }
+
     .invite-blessing {
       font-size: 14px;
       line-height: 1.6;
       color: #fff3d6;
-      margin: 10px 0 16px;
+      margin: 8px 0 14px;
     }
 
-    .actions, .nav-row {
+    .actions {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .nav-row { margin-top: 8px; }
 
     .btn {
       border: 1px solid var(--gold);
@@ -422,7 +498,7 @@
       background: none;
       border: none;
       color: #f4dcae;
-      font: 11px Arial, sans-serif;
+      font: 11.5px Arial, sans-serif;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       cursor: pointer;
@@ -466,7 +542,6 @@
           <button class="btn" id="reminderBtn" type="button">Set Reminder</button>
           <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Naveen+N.+J.+%26+R.+Preethi+Vinitha&dates=20270509T053000Z/20270509T093000Z&location=St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal,+Ernakulam">Google Calendar</a>
           <button class="btn secondary" id="icsBtn" type="button">.ICS</button>
-          <button class="btn" onclick="goPage(3)" type="button">Next &rarr;</button>
         </div>
         <div class="status" id="reminderStatus"></div>
       </div>
@@ -485,10 +560,6 @@
             Peechingachira - Kollampady Rd,<br />
             Kaninadu, Ernakulam
           </p>
-          <div class="nav-row">
-            <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
-            <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
-          </div>
         </div>
       </div>
     </section>
@@ -506,10 +577,6 @@
             Sidco Nagar, Villivakkam,<br />
             Chennai &ndash; 600049
           </p>
-          <div class="nav-row">
-            <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
-            <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
-          </div>
         </div>
       </div>
     </section>
@@ -537,11 +604,6 @@
           <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 8138089609</a>
           <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 9946575299</a>
         </div>
-
-        <div class="nav-row">
-          <button class="back-link" onclick="goPage(4)" type="button">&larr; Back</button>
-          <button class="btn" onclick="goPage(6)" type="button">Gallery &rarr;</button>
-        </div>
       </div>
     </section>
 
@@ -554,10 +616,6 @@
           <img id="galleryImg" src="55833.jpg" alt="Gallery photo" />
         </div>
         <div class="gallery-caption" id="galleryCaption">Memories 1</div>
-        <div class="nav-row">
-          <button class="back-link" onclick="goPage(5)" type="button">&larr; Back</button>
-          <button class="btn" onclick="goPage(7)" type="button">Final Invite &rarr;</button>
-        </div>
       </div>
     </section>
 
@@ -574,13 +632,23 @@
     </section>
   </main>
 
-  <!-- Closing Screen -->
+  <!-- Universal Back & Next Bar (Pages 2 to 7) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Page navigation">
+    <button class="back-link" id="navBackBtn" type="button">&larr; Back</button>
+    <button class="btn" id="navNextBtn" type="button">Next &rarr;</button>
+  </nav>
+
+  <!-- Envelope Closing Screen -->
   <div class="close-stage" id="closeStage">
-    <div class="card">
-      <div class="tag">With Love &amp; Gratitude</div>
-      <h2 class="names">Thank You</h2>
-      <p class="invite-blessing">Naveen N. J. &amp; R. Preethi Vinitha<br />09 May 2027</p>
-      <button class="btn secondary" id="reopenBtn" type="button">Open Again</button>
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">&#9829;</div>
+      <div class="envelope-content">
+        <div class="tag">With Love &amp; Gratitude</div>
+        <h2 class="names">Thank You</h2>
+        <p class="invite-blessing">Naveen N. J. &amp; R. Preethi Vinitha<br />09 May 2027</p>
+        <button class="btn secondary" id="reopenBtn" type="button">Open Again</button>
+      </div>
     </div>
   </div>
 
@@ -593,12 +661,17 @@
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
     const pressBtn = document.getElementById('pressBtn');
+    const bottomNav = document.getElementById('bottomNav');
+    const navBackBtn = document.getElementById('navBackBtn');
+    const navNextBtn = document.getElementById('navNextBtn');
     const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
+    let currentPage = 1;
     let fullTimer = null;
     let galleryTimer = null;
     let autoCloseTimer = null;
+    let sealTimer = null;
 
     const gallerySlides = [
       { src: '55833.jpg', caption: 'Memories 1' },
@@ -647,22 +720,39 @@
 
     function closeInvitation() {
       clearTimeout(autoCloseTimer);
+      clearTimeout(sealTimer);
+      bottomNav.classList.remove('show');
       fadeMusic(0, 1000);
+      closeStage.classList.remove('sealed');
       closeStage.classList.add('show');
+      sealTimer = setTimeout(() => closeStage.classList.add('sealed'), 180);
+    }
+
+    function updateNavBar(num) {
+      if (num === 1) {
+        bottomNav.classList.remove('show');
+        return;
+      }
+      bottomNav.classList.add('show');
+      navBackBtn.textContent = num === 2 ? 'Video' : '← Back';
+      navNextBtn.textContent = num === 7 ? 'Close' : 'Next →';
     }
 
     function goPage(num) {
+      currentPage = num;
       document.querySelectorAll('.page').forEach(p => {
         p.classList.remove('active', 'overlay-open');
       });
       const target = document.getElementById('page' + num);
       target.classList.add('active');
       pressBtn.classList.remove('show');
-      closeStage.classList.remove('show');
+      closeStage.classList.remove('show', 'sealed');
+      updateNavBar(num);
 
       clearTimeout(fullTimer);
       clearTimeout(galleryTimer);
       clearTimeout(autoCloseTimer);
+      clearTimeout(sealTimer);
 
       if (num === 3 || num === 4 || num === 7) {
         fullTimer = setTimeout(() => target.classList.add('overlay-open'), 950);
@@ -674,6 +764,16 @@
         autoCloseTimer = setTimeout(closeInvitation, 10000);
       }
     }
+
+    navBackBtn.addEventListener('click', () => {
+      if (currentPage === 2) goPage(1);
+      else if (currentPage > 2) goPage(currentPage - 1);
+    });
+
+    navNextBtn.addEventListener('click', () => {
+      if (currentPage < 7) goPage(currentPage + 1);
+      else closeInvitation();
+    });
 
     surpriseBtn.addEventListener('click', () => {
       surpriseStage.classList.add('hidden');
@@ -695,7 +795,7 @@
     document.getElementById('touchCloseBtn').addEventListener('click', closeInvitation);
 
     document.getElementById('reopenBtn').addEventListener('click', () => {
-      closeStage.classList.remove('show');
+      closeStage.classList.remove('show', 'sealed');
       music.volume = 1;
       music.play().catch(() => {});
       goPage(2);
