@@ -28,15 +28,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 1. Surprise Button Screen */
+    /* 1. Surprise */
     .surprise-stage {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 100;
       display: grid;
       place-items: center;
       background: radial-gradient(circle at center, #5c0d24 0%, #2b040f 70%, #160107 100%);
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .surprise-stage.hidden {
       opacity: 0;
@@ -44,7 +44,6 @@
       pointer-events: none;
     }
     .surprise-btn {
-      appearance: none;
       border: 1.5px solid var(--gold);
       border-radius: 999px;
       padding: 16px 38px;
@@ -54,34 +53,33 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease;
     }
-    .surprise-btn:active { transform: scale(0.96); }
 
-    /* 2. Book Stage */
+    /* 2. Pages */
     .book-stage {
       position: relative;
       width: 100%;
       height: 100dvh;
-      perspective: 2200px;
       overflow: hidden;
     }
 
     .page {
-      position: absolute;
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100dvh;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 65%, #21030c 100%);
+      text-align: center;
+      overflow-y: auto;
     }
+    .page.active { display: flex; }
 
-    /* Page 1: Video */
     .page-video {
-      z-index: 5;
+      padding: 0;
       background: #000;
     }
     .page-video video {
@@ -90,20 +88,14 @@
       object-fit: cover;
       display: block;
     }
-    .page-video.flipped {
-      transform: rotateY(-135deg) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
 
-    /* Press Button */
     .press-btn {
       position: fixed;
       left: 50%;
-      bottom: 34px;
-      transform: translateX(-50%) translateY(14px);
-      z-index: 40;
-      appearance: none;
+      bottom: 32px;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: none;
       border: 1.5px solid var(--gold);
       border-radius: 999px;
       padding: 15px 36px;
@@ -113,219 +105,113 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
-    .press-btn.show {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
+    .press-btn.show { display: block; }
 
-    /* Page 2: Countdown */
-    .page-countdown {
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 65%, #21030c 100%);
-      text-align: center;
-      opacity: 0;
-      transform: translateX(36px);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-    .page-countdown.active {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .page-countdown.flipped {
-      transform: rotateY(-135deg) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .card {
-      width: min(560px, 94vw);
-      padding: 36px 22px 32px;
+    /* Cards */
+    .card, .venue-card {
+      width: min(580px, 94vw);
+      padding: 30px 20px;
       border-radius: 22px;
       border: 1.5px solid var(--gold);
-      outline: 1px solid rgba(217, 181, 109, 0.4);
-      outline-offset: 7px;
-      background: linear-gradient(165deg, rgba(74, 7, 24, 0.88), rgba(28, 4, 10, 0.96));
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.92), rgba(28, 4, 10, 0.98));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
     }
 
     .names {
-      font-size: clamp(28px, 7vw, 44px);
+      font-size: clamp(28px, 7vw, 42px);
       font-weight: normal;
       color: #fff3d6;
-      margin: 0 0 8px;
-      line-height: 1.15;
+      margin: 0 0 6px;
     }
     .names .amp { color: var(--gold); font-style: italic; }
 
     .date-sub {
-      font: 12.5px Arial, sans-serif;
-      letter-spacing: 2.5px;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 2.2px;
       color: #f4dcae;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, minmax(66px, 1fr));
-      gap: 10px;
-      margin: 14px 0 26px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
     }
     .countdown div {
-      padding: 18px 8px;
+      padding: 14px 6px;
       border-radius: 12px;
       border: 1px solid var(--gold);
-      background: rgba(18, 2, 7, 0.84);
+      background: rgba(18, 2, 7, 0.85);
     }
     .countdown strong {
       display: block;
-      font-size: clamp(32px, 8.5vw, 48px);
+      font-size: clamp(26px, 7.5vw, 42px);
       font-weight: normal;
-      line-height: 1.05;
       color: #fff5dc;
     }
     .countdown small {
-      display: block;
-      margin-top: 6px;
       font: 10px Arial, sans-serif;
-      letter-spacing: 1.6px;
-      color: var(--gold-light);
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 11px 18px;
-      background: linear-gradient(135deg, #871c37, #4a0718);
-      color: #fff4dc;
-      font: 500 11.5px/1 Arial, sans-serif;
       letter-spacing: 1.4px;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      display: inline-block;
-    }
-    .btn.secondary {
-      background: rgba(24, 3, 9, 0.78);
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .reminder-status {
-      margin-top: 14px;
-      min-height: 20px;
-      font: 12px/1.4 Arial, sans-serif;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
     }
 
-    /* Shared Detail Pages (Page 3 Groom Family & Page 4 Bride Family) */
-    .page-person {
-      display: grid;
-      place-items: center;
-      padding: 18px 14px;
-      background: radial-gradient(circle at top, #5c0d24 0%, #2b040f 65%, #160107 100%);
-      text-align: center;
-      opacity: 0;
-      transform: translateX(36px);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-    .page-groom { z-index: 3; }
-    .page-bride { z-index: 2; }
-
-    .page-person.active {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .page-groom.active { z-index: 6; }
-    .page-bride.active { z-index: 7; }
-
-    .page-person.flipped {
-      transform: rotateY(-135deg) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .person-stage {
-      width: min(700px, 94vw);
-      height: min(700px, 88dvh);
+    /* Family Photo + Details */
+    .person-box {
+      width: min(740px, 95vw);
+      height: min(680px, 88dvh);
       border-radius: 22px;
       border: 1.5px solid var(--gold);
-      background: linear-gradient(165deg, rgba(74, 7, 24, 0.88), rgba(28, 4, 10, 0.96));
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1fr 0fr;
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.92), rgba(28, 4, 10, 0.98));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      padding: 14px;
+      display: flex;
       gap: 0;
-      align-items: center;
       overflow: hidden;
-      transition: grid-template-columns 0.95s cubic-bezier(0.22, 1, 0.36, 1), gap 0.95s ease;
-    }
-    .person-stage.split {
-      grid-template-columns: 0.92fr 1.18fr;
-      gap: 14px;
     }
 
-    .photo-box {
-      position: relative;
+    .photo-wrap {
       width: 100%;
       height: 100%;
+      flex: 0 0 100%;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(217, 181, 109, 0.55);
-      background: #1b030a;
+      transition: flex-basis 0.8s cubic-bezier(0.22, 1, 0.36, 1), width 0.8s ease;
     }
-
-    .person-photo {
+    .person-box.split .photo-wrap {
+      flex: 0 0 46%;
+      width: 46%;
+    }
+    .photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
-      transform: scale(1.05);
-      transition: transform 1.2s ease;
-    }
-    .person-stage.split .person-photo {
-      transform: scale(1);
     }
 
-    .details-panel {
+    .details-wrap {
+      width: 0;
+      flex: 0 0 0;
+      opacity: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       text-align: left;
-      padding: 12px 10px;
-      min-width: 0;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateX(48px);
-      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      padding: 0;
+      transition: flex-basis 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.25s, padding 0.6s ease;
     }
-    .person-stage.split .details-panel {
+    .person-box.split .details-wrap {
+      flex: 1 1 54%;
+      width: auto;
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(0);
+      padding: 14px 18px;
     }
 
-    .person-tag {
+    .tag {
       font: 11px Arial, sans-serif;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -333,238 +219,344 @@
       margin-bottom: 6px;
     }
     .person-name {
-      font-size: clamp(24px, 5vw, 34px);
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: normal;
       color: #fff3d6;
       margin: 0 0 8px;
-      font-weight: normal;
-      line-height: 1.15;
     }
-    .person-parents {
+    .parents {
       font-style: italic;
       color: var(--gold-light);
       font-size: 14.5px;
       margin: 0 0 10px;
     }
-    .person-address {
+    .address {
       font-size: 13.5px;
       line-height: 1.6;
       color: var(--cream);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
 
-    .nav-row {
-      display: flex;
+    /* Venue & Auto Gallery */
+    .venue-item {
+      border: 1px solid rgba(217, 181, 109, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      background: rgba(18, 2, 7, 0.55);
+    }
+    .venue-item h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: normal;
+      color: var(--gold-light);
+    }
+    .venue-item p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      height: min(390px, 52dvh);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 181, 109, 0.65);
+      background: #170208;
+      margin: 12px 0;
+    }
+    .gallery-stage img,
+    .gallery-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .gallery-stage img {
+      transition: opacity 0.6s ease;
+    }
+    .gallery-caption {
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 6px 0 14px;
+    }
+
+    /* Combined Final Invite */
+    .combined-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+      text-align: left;
+    }
+    .combined-box {
+      border: 1px solid rgba(217, 181, 109, 0.5);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(18, 2, 7, 0.55);
+    }
+    .combined-box h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: normal;
+      color: var(--gold-light);
+    }
+    .combined-box p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .invite-blessing {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #fff3d6;
+      margin: 10px 0 16px;
+    }
+
+    /* Close Overlay */
+    .close-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, #3b0514 0%, #140107 100%);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .close-stage.show {
+      display: flex;
+      opacity: 1;
     }
 
+    .actions, .nav-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-row { margin-top: 14px; }
+
+    .btn {
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #871c37, #4a0718);
+      color: #fff4dc;
+      font: 500 11px/1 Arial, sans-serif;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.secondary { background: rgba(24, 3, 9, 0.8); }
+
     .back-link {
-      appearance: none;
       background: none;
       border: none;
       color: #f4dcae;
       font: 11px Arial, sans-serif;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
 
-    /* Page 5: Venues, Locations & WhatsApp RSVP */
-    .page-venue {
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      padding: 18px 14px;
-      background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 62%, #21030c 100%);
-      text-align: center;
-      opacity: 0;
-      transform: translateX(36px);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-      overflow-y: auto;
-    }
-    .page-venue.active {
-      z-index: 8;
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .venue-card {
-      width: min(580px, 94vw);
-      padding: 28px 20px 24px;
-      border-radius: 22px;
-      border: 1.5px solid var(--gold);
-      outline: 1px solid rgba(217, 181, 109, 0.4);
-      outline-offset: 6px;
-      background: linear-gradient(165deg, rgba(74, 7, 24, 0.9), rgba(28, 4, 10, 0.97));
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-    }
-
-    .venue-box {
-      border: 1px solid rgba(217, 181, 109, 0.45);
-      border-radius: 14px;
-      padding: 16px 14px;
-      margin: 14px 0;
-      background: rgba(18, 2, 7, 0.52);
-    }
-    .venue-box h3 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: normal;
-      color: var(--gold-light);
-    }
-    .venue-box p {
-      margin: 0 0 12px;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--cream);
-    }
-    .rsvp-note {
+    .status {
+      margin-top: 12px;
+      min-height: 18px;
       font: 12px Arial, sans-serif;
-      letter-spacing: 1px;
       color: var(--gold-light);
-      margin: 12px 0 10px;
     }
 
     @media (max-width: 640px) {
-      .person-stage {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 0fr;
-      }
-      .person-stage.split {
-        grid-template-columns: 1fr;
-        grid-template-rows: 0.92fr 1.08fr;
-      }
-      .details-panel {
-        text-align: center;
-        align-items: center;
-        transform: translateY(40px);
-      }
-      .person-stage.split .details-panel {
-        transform: translateY(0);
-      }
+      .person-box { flex-direction: column; }
+      .photo-wrap { flex: 0 0 100%; width: 100%; height: 100%; }
+      .person-box.split .photo-wrap { flex: 0 0 48%; width: 100%; height: 48%; }
+      .details-wrap { width: 100%; flex: 0 0 0; text-align: center; align-items: center; }
+      .person-box.split .details-wrap { flex: 1 1 52%; padding: 12px 8px 4px; }
+      .combined-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Surprise Button Only -->
   <div class="surprise-stage" id="surpriseStage">
     <button class="surprise-btn" id="surpriseBtn" type="button">Surprise</button>
   </div>
 
-  <!-- 2. Book Stage -->
-  <main class="book-stage" id="bookStage">
+  <main class="book-stage">
     <!-- Page 1: Video -->
-    <section class="page page-video" id="pageVideo">
+    <section class="page page-video active" id="page1">
       <video id="mainVideo" src="video.mp4" playsinline preload="auto"></video>
     </section>
-
-    <!-- Press Button -->
     <button class="press-btn" id="pressBtn" type="button">Press</button>
 
-    <!-- Page 2: Countdown -->
-    <section class="page page-countdown" id="pageCountdown" aria-label="Wedding countdown">
+    <!-- Page 2: Countdown & Reminder -->
+    <section class="page" id="page2">
       <div class="card">
         <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
         <div class="date-sub">09 &middot; 05 &middot; 2027 &middot; 11:00 AM</div>
-
         <div class="countdown">
           <div><strong id="days">---</strong><small>DAYS</small></div>
           <div><strong id="hours">--</strong><small>HOURS</small></div>
           <div><strong id="minutes">--</strong><small>MIN</small></div>
           <div><strong id="seconds">--</strong><small>SEC</small></div>
         </div>
-
         <div class="actions">
           <button class="btn" id="reminderBtn" type="button">Set Reminder</button>
-          <button class="btn secondary" id="icsBtn" type="button">Add to Calendar</button>
-          <button class="btn secondary" id="toGroomBtn" type="button">Next Page &rarr;</button>
+          <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Naveen+N.+J.+%26+R.+Preethi+Vinitha&dates=20270509T053000Z/20270509T093000Z&location=St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal,+Ernakulam">Google Calendar</a>
+          <button class="btn secondary" id="icsBtn" type="button">.ICS</button>
+          <button class="btn" onclick="goPage(3)" type="button">Next &rarr;</button>
         </div>
-        <div class="reminder-status" id="reminderStatus"></div>
+        <div class="status" id="reminderStatus"></div>
       </div>
     </section>
 
-    <!-- Page 3: Groom Family Photo -> Shifts Beside Groom Details -->
-    <section class="page page-person page-groom" id="pageGroom" aria-label="Groom family details">
-      <div class="person-stage" id="groomStage">
-        <div class="photo-box">
-          <img class="person-photo" src="56404.gif" alt="Groom's family" />
+    <!-- Page 3: Groom Family -->
+    <section class="page" id="page3">
+      <div class="person-box" id="groomBox">
+        <div class="photo-wrap">
+          <img src="56404.gif" alt="Groom's family" />
         </div>
-        <div class="details-panel" id="groomDetails">
-          <div class="person-tag">Groom&apos;s Family</div>
+        <div class="details-wrap">
+          <div class="tag">Groom&apos;s Family</div>
           <h2 class="person-name">Naveen N. J.</h2>
-          <p class="person-parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
-          <p class="person-address">
+          <p class="parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
+          <p class="address">
             Nedumpillychal House, Peechingachira - Kollampady Road,<br />
             Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam
           </p>
           <div class="nav-row">
-            <button class="back-link" id="backCountdownBtn" type="button">&larr; Back</button>
-            <button class="btn" id="toBrideBtn" type="button">Next Page &rarr;</button>
+            <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
+            <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Page 4: Bride Family GIF -> Shifts Beside Bride Details -->
-    <section class="page page-person page-bride" id="pageBride" aria-label="Bride family details">
-      <div class="person-stage" id="brideStage">
-        <div class="photo-box">
-          <img class="person-photo" src="56403.gif" alt="Bride's family" />
+    <!-- Page 4: Bride Family -->
+    <section class="page" id="page4">
+      <div class="person-box" id="brideBox">
+        <div class="photo-wrap">
+          <img src="56403.gif" alt="Bride's family" />
         </div>
-        <div class="details-panel" id="brideDetails">
-          <div class="person-tag">Bride&apos;s Family</div>
+        <div class="details-wrap">
+          <div class="tag">Bride&apos;s Family</div>
           <h2 class="person-name">R. Preethi Vinitha</h2>
-          <p class="person-parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
-          <p class="person-address">
+          <p class="parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
+          <p class="address">
             9/250 B' Type, 48th Street, Sidco Nagar,<br />
             Villivakkam, Chennai &ndash; 600049, Tamil Nadu
           </p>
           <div class="nav-row">
-            <button class="back-link" id="backGroomBtn" type="button">&larr; Back</button>
-            <button class="btn" id="toVenueBtn" type="button">Next Page &rarr;</button>
+            <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
+            <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Page 5: Church, Auditorium, Locations & WhatsApp RSVP -->
-    <section class="page page-venue" id="pageVenue" aria-label="Venue and RSVP">
+    <!-- Page 5: Venues & WhatsApp RSVP -->
+    <section class="page" id="page5">
       <div class="venue-card">
-        <div class="person-tag">Save The Moment</div>
+        <div class="tag">Save The Moment</div>
         <h2 class="person-name" style="margin-bottom:4px;">Venue &amp; RSVP</h2>
-        <div class="date-sub" style="margin-bottom:14px;">Sunday &middot; 09 May 2027</div>
+        <div class="date-sub" style="margin-bottom:12px;">Sunday &middot; 09 May 2027</div>
 
-        <div class="venue-box">
+        <div class="venue-item">
           <h3>Holy Mass &middot; 11:00 AM</h3>
-          <p>St. Joseph the Worker Roman Catholic Church<br />Ambalamugal, Ernakulam</p>
+          <p>St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam</p>
           <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam">Church Location</a>
         </div>
 
-        <div class="venue-box">
+        <div class="venue-item">
           <h3>Reception &amp; Lunch &middot; 1:00 PM</h3>
-          <p>Community Hall<br />Karimugal, Ernakulam</p>
+          <p>Community Hall, Karimugal, Ernakulam</p>
           <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Community+Hall+Karimugal+Ernakulam">Auditorium Location</a>
         </div>
 
-        <div class="rsvp-note">WhatsApp RSVP</div>
         <div class="actions">
-          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp: 8138089609</a>
-          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp: 9946575299</a>
+          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 8138089609</a>
+          <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 9946575299</a>
         </div>
 
         <div class="nav-row">
-          <button class="back-link" id="backBrideBtn" type="button">&larr; Back</button>
-          <button class="back-link" id="backStartBtn" type="button">Countdown</button>
+          <button class="back-link" onclick="goPage(4)" type="button">&larr; Back</button>
+          <button class="btn" onclick="goPage(6)" type="button">Gallery &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 6: Auto-Advancing Gallery -->
+    <section class="page" id="page6">
+      <div class="venue-card">
+        <div class="tag">Memories</div>
+        <h2 class="person-name" style="margin-bottom:4px;">Gallery</h2>
+        <div class="gallery-stage">
+          <img id="galleryImg" src="56404.gif" alt="Gallery photo" />
+        </div>
+        <div class="gallery-caption" id="galleryCaption">Groom&apos;s Family</div>
+        <div class="nav-row">
+          <button class="back-link" onclick="goPage(5)" type="button">&larr; Back</button>
+          <button class="btn" onclick="goPage(7)" type="button">Final Invite &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 7: Closing Video + Combined Family Invite -->
+    <section class="page" id="page7">
+      <div class="venue-card">
+        <div class="tag">Together With Our Families</div>
+        <h2 class="names">Naveen <span class="amp">&amp;</span> Preethi</h2>
+        <div class="date-sub">Sunday &middot; 09 May 2027 &middot; 11:00 AM</div>
+
+        <div class="gallery-stage" style="height: min(320px, 42dvh);">
+          <video id="closingVideo" src="video_1.mp4" playsinline muted preload="metadata"></video>
+        </div>
+
+        <div class="combined-grid">
+          <div class="combined-box">
+            <h3>Groom&apos;s Family</h3>
+            <p><strong>Naveen N. J.</strong><br />S/o Late Mr. Johnson &amp; Late Mrs. Grateena<br />Kaninadu, Ernakulam</p>
+          </div>
+          <div class="combined-box">
+            <h3>Bride&apos;s Family</h3>
+            <p><strong>R. Preethi Vinitha</strong><br />D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan<br />Villivakkam, Chennai</p>
+          </div>
+        </div>
+
+        <p class="invite-blessing">
+          Cordially invite you and your family to share in the joy of our wedding and bless us with your prayers.
+        </p>
+
+        <div class="actions">
+          <button class="btn" id="closeInviteBtn" type="button">Close Invitation</button>
+          <button class="btn secondary" onclick="goPage(2)" type="button">Countdown</button>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Closing Screen -->
+  <div class="close-stage" id="closeStage">
+    <div class="card">
+      <div class="tag">With Love &amp; Gratitude</div>
+      <h2 class="names">Thank You</h2>
+      <p class="invite-blessing">Naveen N. J. &amp; R. Preethi Vinitha<br />09 May 2027</p>
+      <button class="btn secondary" id="reopenBtn" type="button">Open Again</button>
+    </div>
+  </div>
 
   <audio id="music" loop preload="auto">
     <source src="tum-tum.mp3" type="audio/mpeg" />
@@ -574,146 +566,122 @@
     const surpriseStage = document.getElementById('surpriseStage');
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
+    const closingVideo = document.getElementById('closingVideo');
     const pressBtn = document.getElementById('pressBtn');
-
-    const pageVideo = document.getElementById('pageVideo');
-    const pageCountdown = document.getElementById('pageCountdown');
-    const pageGroom = document.getElementById('pageGroom');
-    const pageBride = document.getElementById('pageBride');
-    const pageVenue = document.getElementById('pageVenue');
-
-    const groomStage = document.getElementById('groomStage');
-    const brideStage = document.getElementById('brideStage');
-
-    const toGroomBtn = document.getElementById('toGroomBtn');
-    const backCountdownBtn = document.getElementById('backCountdownBtn');
-    const toBrideBtn = document.getElementById('toBrideBtn');
-    const backGroomBtn = document.getElementById('backGroomBtn');
-    const toVenueBtn = document.getElementById('toVenueBtn');
-    const backBrideBtn = document.getElementById('backBrideBtn');
-    const backStartBtn = document.getElementById('backStartBtn');
-
-    const reminderBtn = document.getElementById('reminderBtn');
-    const icsBtn = document.getElementById('icsBtn');
-    const reminderStatus = document.getElementById('reminderStatus');
+    const groomBox = document.getElementById('groomBox');
+    const brideBox = document.getElementById('brideBox');
+    const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
-    let pressShown = false;
     let groomTimer = null;
     let brideTimer = null;
+    let galleryTimer = null;
+    let autoCloseTimer = null;
 
-    function showPressButton() {
-      if (!pressShown) {
-        pressShown = true;
-        pressBtn.classList.add('show');
+    const gallerySlides = [
+      { src: '56404.gif', caption: "Groom's Family" },
+      { src: '56403.gif', caption: "Bride's Family" }
+    ];
+
+    function fadeMusic(targetVol, durationMs = 900) {
+      const startVol = music.volume;
+      const startTime = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / durationMs);
+        music.volume = startVol + (targetVol - startVol) * t;
+        if (t < 1) requestAnimationFrame(step);
+        else if (targetVol === 0) music.pause();
       }
+      requestAnimationFrame(step);
     }
 
-    function openGroomPage() {
+    function startAutoGallery() {
+      clearTimeout(galleryTimer);
+      let idx = 0;
+      const img = document.getElementById('galleryImg');
+      const cap = document.getElementById('galleryCaption');
+
+      function showSlide() {
+        const slide = gallerySlides[idx];
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = slide.src;
+          cap.textContent = slide.caption;
+          img.style.opacity = '1';
+        }, 220);
+
+        idx++;
+        if (idx < gallerySlides.length) {
+          galleryTimer = setTimeout(showSlide, 2600);
+        } else {
+          galleryTimer = setTimeout(() => goPage(7), 2800);
+        }
+      }
+      showSlide();
+    }
+
+    function closeInvitation() {
+      clearTimeout(autoCloseTimer);
+      fadeMusic(0, 1000);
+      closeStage.classList.add('show');
+    }
+
+    function goPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+      pressBtn.classList.remove('show');
+      closeStage.classList.remove('show');
+
       clearTimeout(groomTimer);
-      groomStage.classList.remove('split');
-      pageCountdown.classList.add('flipped');
-      pageGroom.classList.remove('flipped');
-      pageGroom.classList.add('active');
-      groomTimer = setTimeout(() => {
-        groomStage.classList.add('split');
-      }, 1100);
-    }
-
-    function openBridePage() {
       clearTimeout(brideTimer);
-      brideStage.classList.remove('split');
-      pageGroom.classList.add('flipped');
-      pageBride.classList.remove('flipped');
-      pageBride.classList.add('active');
-      brideTimer = setTimeout(() => {
-        brideStage.classList.add('split');
-      }, 1100);
-    }
+      clearTimeout(galleryTimer);
+      clearTimeout(autoCloseTimer);
 
-    function openVenuePage() {
-      pageBride.classList.add('flipped');
-      pageVenue.classList.add('active');
+      closingVideo.pause();
+      closingVideo.onended = null;
+
+      if (num === 3) {
+        groomBox.classList.remove('split');
+        groomTimer = setTimeout(() => groomBox.classList.add('split'), 1000);
+      } else if (num === 4) {
+        brideBox.classList.remove('split');
+        brideTimer = setTimeout(() => brideBox.classList.add('split'), 1000);
+      } else if (num === 6) {
+        startAutoGallery();
+      } else if (num === 7) {
+        closingVideo.currentTime = 0;
+        closingVideo.play().catch(() => {});
+        closingVideo.onended = () => closeInvitation();
+        autoCloseTimer = setTimeout(closeInvitation, 18000);
+      }
     }
 
     surpriseBtn.addEventListener('click', () => {
       surpriseStage.classList.add('hidden');
+      music.volume = 1;
       music.currentTime = 0;
       music.play().catch(() => {});
       mainVideo.currentTime = 0;
-      mainVideo.play().catch(() => {
-        showPressButton();
-      });
+      mainVideo.play().catch(() => pressBtn.classList.add('show'));
     });
 
     mainVideo.addEventListener('timeupdate', () => {
-      if (!mainVideo.duration || !isFinite(mainVideo.duration)) return;
-      if (mainVideo.duration - mainVideo.currentTime <= 1.5) {
-        showPressButton();
+      if (mainVideo.duration && mainVideo.duration - mainVideo.currentTime <= 1.5) {
+        pressBtn.classList.add('show');
       }
     });
+    mainVideo.addEventListener('ended', () => pressBtn.classList.add('show'));
+    pressBtn.addEventListener('click', () => goPage(2));
 
-    mainVideo.addEventListener('ended', showPressButton);
-
-    // Page 1 -> Page 2
-    pressBtn.addEventListener('click', () => {
-      pressBtn.classList.remove('show');
-      pageVideo.classList.add('flipped');
-      pageCountdown.classList.add('active');
+    document.getElementById('closeInviteBtn').addEventListener('click', closeInvitation);
+    document.getElementById('reopenBtn').addEventListener('click', () => {
+      closeStage.classList.remove('show');
+      music.volume = 1;
+      music.play().catch(() => {});
+      goPage(2);
     });
 
-    // Page navigation
-    toGroomBtn.addEventListener('click', openGroomPage);
-
-    backCountdownBtn.addEventListener('click', () => {
-      clearTimeout(groomTimer);
-      groomStage.classList.remove('split');
-      pageGroom.classList.remove('active');
-      pageCountdown.classList.remove('flipped');
-    });
-
-    toBrideBtn.addEventListener('click', openBridePage);
-
-    backGroomBtn.addEventListener('click', () => {
-      clearTimeout(brideTimer);
-      brideStage.classList.remove('split');
-      pageBride.classList.remove('active');
-      pageGroom.classList.remove('flipped');
-    });
-
-    toVenueBtn.addEventListener('click', openVenuePage);
-
-    backBrideBtn.addEventListener('click', () => {
-      pageVenue.classList.remove('active');
-      pageBride.classList.remove('flipped');
-    });
-
-    backStartBtn.addEventListener('click', () => {
-      clearTimeout(groomTimer);
-      clearTimeout(brideTimer);
-      groomStage.classList.remove('split');
-      brideStage.classList.remove('split');
-      pageVenue.classList.remove('active');
-      pageBride.classList.remove('active', 'flipped');
-      pageGroom.classList.remove('active', 'flipped');
-      pageCountdown.classList.remove('flipped');
-    });
-
-    // Touch / swipe on Page 5 (outside buttons/links) turns back to Page 4
-    let touchStartX = 0;
-    pageVenue.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    pageVenue.addEventListener('touchend', (e) => {
-      if (e.target.closest('a, button')) return;
-      const diffX = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diffX) > 40) {
-        pageVenue.classList.remove('active');
-        pageBride.classList.remove('flipped');
-      }
-    }, { passive: true });
-
-    // Countdown to May 9, 2027, 11:00 AM IST
+    // Countdown
     const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
     function tick() {
       const d = Math.max(0, wedding - Date.now());
@@ -725,36 +693,11 @@
     tick();
     setInterval(tick, 1000);
 
-    // Calendar (.ics) download
-    icsBtn.addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Naveen & Preethi Wedding//EN',
-        'BEGIN:VEVENT',
-        'UID:naveen-preethi-20270509@wedding',
-        'DTSTAMP:20261222T115700Z',
-        'DTSTART:20270509T053000Z',
-        'DTEND:20270509T093000Z',
-        'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
-        'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Naveen-Preethi-Wedding-2027-05-09.ics';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      reminderStatus.textContent = 'Calendar event downloaded for 09 May 2027, 11:00 AM';
-    });
-
-    // Reminder state
+    // Reminder + ICS
+    const reminderBtn = document.getElementById('reminderBtn');
+    const reminderStatus = document.getElementById('reminderStatus');
     const reminderText = 'Reminder: Naveen & Preethi Wedding on 09 May 2027 at 11:00 AM';
+
     if (localStorage.getItem('weddingReminderSet') === '1') {
       reminderBtn.textContent = 'Reminder Set';
       reminderStatus.textContent = reminderText;
@@ -764,24 +707,32 @@
       localStorage.setItem('weddingReminderSet', '1');
       reminderBtn.textContent = 'Reminder Set';
       reminderStatus.textContent = reminderText;
-
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(reminderText).catch(() => {});
       }
-
       if ('Notification' in window) {
         try {
-          let permission = Notification.permission;
-          if (permission === 'default') {
-            permission = await Notification.requestPermission();
-          }
-          if (permission === 'granted') {
-            new Notification('Wedding Reminder Set', {
-              body: 'Naveen & Preethi — 09 May 2027 at 11:00 AM'
-            });
+          let perm = Notification.permission;
+          if (perm === 'default') perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            new Notification('Wedding Reminder Set', { body: '09 May 2027 at 11:00 AM' });
           }
         } catch (e) {}
       }
+    });
+
+    document.getElementById('icsBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        'DTSTART:20270509T053000Z', 'DTEND:20270509T093000Z',
+        'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
+        'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'Naveen-Preethi-Wedding.ics';
+      a.click();
     });
   </script>
 </body>
