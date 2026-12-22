@@ -16,353 +16,282 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background: var(--wine-dark);
       color: var(--cream);
       font-family: Georgia, "Times New Roman", serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* 1. Clean Modern Button Cover (No Names, No 3D Box) */
-    .cover-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      background: rgba(20, 3, 8, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
-    .cover-stage.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .modern-enter-btn {
-      appearance: none;
-      border: 1px solid rgba(246, 226, 179, 0.65);
-      background: rgba(45, 4, 15, 0.72);
-      color: var(--gold-light);
-      padding: 15px 34px;
-      border-radius: 999px;
-      font: 500 13px/1 Arial, sans-serif;
-      letter-spacing: 2.6px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-    .modern-enter-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(92, 13, 36, 0.9);
-      border-color: var(--gold-light);
-    }
-    .modern-enter-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* 2. Full-Screen Character Video Stage */
-    .video-stage {
+    /* Book Stage */
+    .book-stage {
       position: relative;
       width: 100%;
-      min-height: 100dvh;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      height: 100dvh;
+      perspective: 2200px;
       overflow: hidden;
     }
-    .video-stage video {
+
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    /* Page 1: Video */
+    .page-video {
+      z-index: 2;
+      background: #000;
+      cursor: pointer;
+    }
+    .page-video video {
       width: 100%;
       height: 100dvh;
       object-fit: cover;
       display: block;
     }
-    .scroll-hint {
-      position: absolute;
-      bottom: 24px;
+    .page-video.flipped {
+      transform: rotateY(-135deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle tap pill over video (no big box / no scroll) */
+    .tap-pill {
+      position: fixed;
       left: 50%;
+      bottom: 28px;
       transform: translateX(-50%);
       z-index: 5;
-      padding: 10px 22px;
-      border: 1px solid var(--gold);
+      padding: 12px 26px;
       border-radius: 999px;
-      background: rgba(33, 3, 12, 0.78);
-      color: var(--gold-light);
-      text-decoration: none;
-      font: 11px Arial, sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    /* 3. Falling Petals */
-    #petals {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 10;
-    }
-    .petal {
-      position: absolute;
-      top: -30px;
-      width: 12px;
-      height: 18px;
-      background: linear-gradient(135deg, #ffd7d8, #b72e4d);
-      border-radius: 80% 0 80% 0;
-      opacity: 0.75;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      to { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); }
-    }
-
-    /* 4. Details & Countdown Section */
-    .details-wrap {
-      background: radial-gradient(circle at top, #6b1029 0%, #3d0616 60%, #21030c 100%);
-      padding: 50px 16px 70px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-    .countdown-box {
-      width: min(640px, 94vw);
-      margin: 0 auto 32px;
-      padding: 28px 18px;
-      border: 1px solid var(--gold);
-      border-radius: 14px;
+      border: 1px solid rgba(246, 226, 179, 0.75);
       background: rgba(33, 3, 12, 0.72);
-    }
-    .countdown-label {
-      font: 11px Arial, sans-serif;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--gold-light);
-      margin-bottom: 14px;
+      font: 500 12px/1 Arial, sans-serif;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .page-video.flipped ~ .tap-pill {
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
-    .countdown div {
-      background: rgba(20, 3, 8, 0.85);
-      color: #fff2d4;
-      padding: 12px 10px;
-      min-width: 72px;
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-    }
-    .countdown strong { display: block; font-size: 24px; font-weight: normal; }
-    .countdown small { font: 9px Arial, sans-serif; letter-spacing: 1.2px; color: #f0d69d; }
 
-    .invite-card {
-      width: min(680px, 94vw);
-      margin: 0 auto;
-      padding: 42px 26px 38px;
-      background: linear-gradient(145deg, #fffaf0, #f1dfbd);
-      color: var(--ink);
-      border: 1px solid #d8b36a;
-      outline: 1px solid #d8b36a;
-      outline-offset: 7px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+    /* Page 2: Big Countdown + Save Date */
+    .page-countdown {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at top, rgba(125, 28, 53, 0.72) 0%, rgba(61, 6, 22, 0.9) 62%, rgba(33, 3, 12, 0.98) 100%),
+        url("video.mp4");
+      text-align: center;
+      opacity: 0;
+      transform: translateX(36px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
     }
-    .invite-card .small {
+    .page-countdown.active {
+      z-index: 3;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .card {
+      width: min(560px, 94vw);
+      padding: 36px 22px 32px;
+      border-radius: 22px;
+      border: 1.5px solid var(--gold);
+      outline: 1px solid rgba(217, 181, 109, 0.4);
+      outline-offset: 7px;
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.86), rgba(28, 4, 10, 0.95));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .eyebrow {
       font: 11px Arial, sans-serif;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #956b37;
+      color: var(--gold-light);
     }
-    .verse {
-      font-style: italic;
-      font-size: 14.5px;
-      color: #7b1730;
-      margin: 10px auto 14px;
-      max-width: 460px;
-    }
-    .invite-card h2 {
-      font-size: clamp(28px, 6vw, 44px);
+
+    .names {
+      font-size: clamp(28px, 7vw, 44px);
       font-weight: normal;
-      margin: 10px 0 8px;
-      color: #6b1029;
+      color: #fff3d6;
+      margin: 10px 0 6px;
+      line-height: 1.15;
     }
-    .invite-card .names {
-      font-size: clamp(24px, 5vw, 38px);
-      line-height: 1.2;
-      color: #6b1029;
+    .names .amp { color: var(--gold); font-style: italic; }
+
+    .date-sub {
+      font: 12.5px Arial, sans-serif;
+      letter-spacing: 2.5px;
+      color: #f4dcae;
+      margin-bottom: 22px;
     }
-    .invite-card .date {
-      font-size: 22px;
-      color: #94672d;
-      margin: 12px 0;
-    }
-    .rule {
-      width: 110px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #b58a45, transparent);
-      margin: 16px auto;
-    }
-    .invite-card p {
-      line-height: 1.65;
-      font-size: 15.5px;
-      margin: 10px auto;
-      max-width: 540px;
-    }
-    .grid {
+
+    /* Big Countdown */
+    .countdown {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin: 22px 0;
+      grid-template-columns: repeat(4, minmax(66px, 1fr));
+      gap: 10px;
+      margin: 14px 0 24px;
     }
-    .box {
-      border: 1px solid #d7bd8c;
-      padding: 16px 12px;
-      background: #fffdf8;
+    .countdown div {
+      padding: 16px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: rgba(18, 2, 7, 0.82);
     }
-    .box b {
+    .countdown strong {
       display: block;
-      color: #7b1730;
-      font-size: 18px;
-      margin-bottom: 6px;
+      font-size: clamp(30px, 8vw, 46px);
+      font-weight: normal;
+      line-height: 1.05;
+      color: #fff5dc;
     }
-    .box span { font-size: 14px; line-height: 1.5; }
+    .countdown small {
+      display: block;
+      margin-top: 6px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.6px;
+      color: var(--gold-light);
+    }
+
+    .venue-line {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--cream);
+      margin: 0 0 22px;
+    }
+
     .actions {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 22px;
     }
+
     .btn {
-      border: 1px solid #9a713b;
-      background: #5c0d24;
-      color: #fff1d0;
-      padding: 12px 18px;
+      appearance: none;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #871c37, #4a0718);
+      color: #fff4dc;
+      font: 500 11.5px/1 Arial, sans-serif;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
       text-decoration: none;
-      font: 12px Arial, sans-serif;
-      letter-spacing: 1px;
       cursor: pointer;
     }
-    .btn:hover { background: #7a1932; }
-    footer { color: #8a5e2c; margin-top: 26px; font-size: 14px; }
+    .btn.secondary {
+      background: rgba(24, 3, 9, 0.72);
+    }
 
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      .invite-card { padding: 32px 16px 28px; }
+    .back-link {
+      margin-top: 18px;
+      background: none;
+      border: none;
+      color: #e7c98f;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Modern Button Only Cover -->
-  <section class="cover-stage" id="coverStage" aria-label="Open invitation">
-    <button class="modern-enter-btn" id="enterBtn" type="button">Open Invitation</button>
-  </section>
+  <main class="book-stage" id="bookStage">
+    <!-- Page 1: Video -->
+    <section class="page page-video" id="pageVideo" role="button" tabindex="0" aria-label="Turn page to countdown">
+      <video id="mainVideo" src="video.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </section>
+    <div class="tap-pill" id="tapPill">Tap to Turn Page</div>
 
-  <!-- 2. Character Door-Opening Video Stage -->
-  <section class="video-stage" id="videoStage">
-    <video id="introVideo" src="56180_2.mp4" playsinline loop muted preload="auto"></video>
-    <a class="scroll-hint" href="#details">Scroll for Details &darr;</a>
-  </section>
+    <!-- Page 2: Big Countdown + Save Date -->
+    <section class="page page-countdown" id="pageCountdown" aria-label="Wedding countdown">
+      <div class="card">
+        <div class="eyebrow">Wedding Countdown</div>
+        <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
+        <div class="date-sub">Sunday &middot; 09 May 2027 &middot; 11:00 AM</div>
 
-  <div id="petals"></div>
-
-  <!-- 3. Countdown & Full Wedding Details -->
-  <main class="details-wrap" id="details">
-    <div class="countdown-box">
-      <div class="countdown-label">Counting Down To Our Forever</div>
-      <div class="countdown">
-        <div><strong id="days">---</strong><small>DAYS</small></div>
-        <div><strong id="hours">--</strong><small>HOURS</small></div>
-        <div><strong id="minutes">--</strong><small>MIN</small></div>
-        <div><strong id="seconds">--</strong><small>SEC</small></div>
-      </div>
-    </div>
-
-    <section class="invite-card">
-      <div class="small">With the blessings of our families</div>
-      <div class="verse">&ldquo;I have found the one whom my soul loves&rdquo; (Song of Solomon 3:4)</div>
-      <h2>Wedding Invitation</h2>
-      <div class="rule"></div>
-      <p>With joyful hearts and the blessings of our loved ones,</p>
-      <div class="names">Naveen N. J.<br><span style="font-size:22px;color:#b28a4b">&amp;</span><br>R. Preethi Vinitha</div>
-      <p>request the pleasure of your company as we begin our journey together in the Sacrament of Holy Matrimony.</p>
-      <div class="date">09 &middot; 05 &middot; 2027</div>
-      <div class="small">Sunday &middot; Ernakulam, Kerala</div>
-      <div class="rule"></div>
-
-      <div class="small">The Groom</div>
-      <p><b>Naveen N. J.</b><br>S/o Late Johnson &amp; Late Grateena<br>Nedumpillychal House, Peechingachira - Kollampady Road,<br>Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam</p>
-
-      <div class="small">The Bride</div>
-      <p><b>R. Preethi Vinitha</b><br>D/o Mrs. Anne Rajan &amp; Late Irudaya Rajan<br>9/250 B' Type 48th Street Sidco Nagar,<br>Villivakkam, Chennai &ndash; 600049, Tamil Nadu</p>
-
-      <div class="grid">
-        <div class="box">
-          <b>Holy Mass</b>
-          <span>11:00 AM<br>St. Joseph the Worker Roman Catholic Church<br>Ambalamugal, Ernakulam</span>
+        <div class="countdown">
+          <div><strong id="days">---</strong><small>DAYS</small></div>
+          <div><strong id="hours">--</strong><small>HOURS</small></div>
+          <div><strong id="minutes">--</strong><small>MIN</small></div>
+          <div><strong id="seconds">--</strong><small>SEC</small></div>
         </div>
-        <div class="box">
-          <b>Reception &amp; Lunch</b>
-          <span>1:00 PM<br>Community Hall<br>Karimugal, Ernakulam</span>
+
+        <p class="venue-line">
+          St. Joseph the Worker Roman Catholic Church, Ambalamugal<br />
+          Reception Lunch at 1:00 PM &middot; Community Hall, Karimugal
+        </p>
+
+        <div class="actions">
+          <button class="btn" id="saveDateBtn" type="button">Save Date</button>
+          <a class="btn secondary" id="gcalLink" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Naveen+N.+J.+%26+R.+Preethi+Vinitha&dates=20270509T053000Z/20270509T093000Z&details=Holy+Mass+at+11:00+AM,+Reception+Lunch+at+1:00+PM&location=St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal,+Ernakulam">Google Calendar</a>
+          <button class="btn secondary" id="musicBtn" type="button">Play Music</button>
         </div>
+
+        <button class="back-link" id="backToVideoBtn" type="button">&larr; Back to Video</button>
       </div>
-
-      <p><b>Sharing happiness:</b> Family &amp; Friends<br>Mob: +91 8138089609, +91 9946575299</p>
-
-      <div class="actions">
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam">CHURCH MAP</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Community+Hall+Karimugal+Ernakulam">RECEPTION MAP</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WHATSAPP RSVP</a>
-        <button class="btn" id="musicBtn" type="button">PLAY MUSIC</button>
-      </div>
-
-      <footer>With love &middot; Naveen &amp; Preethi</footer>
     </section>
   </main>
 
   <audio id="music" loop preload="none">
-    <source src="tum-tum.mp3" type="audio/mpeg">
+    <source src="tum-tum.mp3" type="audio/mpeg" />
   </audio>
 
   <script>
-    const coverStage = document.getElementById('coverStage');
-    const enterBtn = document.getElementById('enterBtn');
-    const introVideo = document.getElementById('introVideo');
+    const pageVideo = document.getElementById('pageVideo');
+    const pageCountdown = document.getElementById('pageCountdown');
+    const mainVideo = document.getElementById('mainVideo');
+    const backToVideoBtn = document.getElementById('backToVideoBtn');
+    const saveDateBtn = document.getElementById('saveDateBtn');
     const music = document.getElementById('music');
     const musicBtn = document.getElementById('musicBtn');
 
-    function startInvitation() {
-      coverStage.classList.add('hidden');
-      introVideo.play().catch(() => {});
+    function turnPage() {
+      pageVideo.classList.add('flipped');
+      pageCountdown.classList.add('active');
       music.play().then(() => {
-        musicBtn.textContent = 'PAUSE MUSIC';
+        musicBtn.textContent = 'Pause Music';
       }).catch(() => {});
     }
 
-    enterBtn.addEventListener('click', startInvitation);
-
-    // Falling petals
-    const petals = document.getElementById('petals');
-    for (let i = 0; i < 24; i++) {
-      const p = document.createElement('i');
-      p.className = 'petal';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.animationDuration = (8 + Math.random() * 10) + 's';
-      p.style.animationDelay = (-Math.random() * 16) + 's';
-      p.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
-      p.style.transform = 'scale(' + (0.55 + Math.random() * 0.75) + ')';
-      petals.appendChild(p);
+    function turnBack() {
+      pageCountdown.classList.remove('active');
+      pageVideo.classList.remove('flipped');
+      mainVideo.play().catch(() => {});
     }
 
-    // Live Countdown targeting May 9, 2027, 11:00 AM IST
+    pageVideo.addEventListener('click', turnPage);
+    pageVideo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') turnPage();
+    });
+    backToVideoBtn.addEventListener('click', turnBack);
+
+    // Countdown to May 9, 2027, 11:00 AM IST
     const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
     function tick() {
       const d = Math.max(0, wedding - Date.now());
@@ -374,18 +303,47 @@
     tick();
     setInterval(tick, 1000);
 
+    // Save Date (.ics file for iPhone / Android Calendar)
+    saveDateBtn.addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Naveen & Preethi Wedding//EN',
+        'BEGIN:VEVENT',
+        'UID:naveen-preethi-20270509@wedding',
+        'DTSTAMP:20261222T095200Z',
+        'DTSTART:20270509T053000Z',
+        'DTEND:20270509T093000Z',
+        'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
+        'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
+        'DESCRIPTION:Holy Mass at 11:00 AM. Reception Lunch at 1:00 PM at Community Hall, Karimugal.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Naveen-Preethi-Wedding-2027-05-09.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
     // Music toggle
     musicBtn.addEventListener('click', async () => {
       try {
         if (music.paused) {
           await music.play();
-          musicBtn.textContent = 'PAUSE MUSIC';
+          musicBtn.textContent = 'Pause Music';
         } else {
           music.pause();
-          musicBtn.textContent = 'PLAY MUSIC';
+          musicBtn.textContent = 'Play Music';
         }
       } catch (e) {
-        musicBtn.textContent = 'ADD MUSIC FILE';
+        musicBtn.textContent = 'Add Music File';
       }
     });
   </script>
