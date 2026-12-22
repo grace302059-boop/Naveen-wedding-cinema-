@@ -27,69 +27,44 @@
       overflow-x: hidden;
     }
 
-    /* 1. Touch-to-Enter Cover (Triggers Video & Music) */
+    /* 1. Clean Modern Button Cover (No Names, No 3D Box) */
     .cover-stage {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
-      text-align: center;
-      background: radial-gradient(circle at center, #7d1c35 0%, #3d0616 65%, #21030c 100%);
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      background: rgba(20, 3, 8, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
     .cover-stage.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    .cover-box {
-      width: min(420px, 90vw);
-      padding: 50px 24px;
-      border: 2px solid var(--gold);
-      outline: 1px solid rgba(217, 181, 109, 0.45);
-      outline-offset: 8px;
-      border-radius: 210px 210px 24px 24px;
-      background: linear-gradient(rgba(74, 7, 24, 0.78), rgba(33, 3, 12, 0.92));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
-    }
-    .eyebrow {
-      font: 11px Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    .modern-enter-btn {
+      appearance: none;
+      border: 1px solid rgba(246, 226, 179, 0.65);
+      background: rgba(45, 4, 15, 0.72);
       color: var(--gold-light);
-    }
-    .cover-names {
-      font-size: clamp(34px, 8.5vw, 54px);
-      font-weight: normal;
-      color: #fff3d6;
-      margin: 14px 0 8px;
-      line-height: 1.1;
-    }
-    .cover-names .amp { color: var(--gold); font-style: italic; }
-    .date-line {
-      font: 13px Arial, sans-serif;
-      letter-spacing: 3px;
-      color: #f4dcae;
-      margin: 10px 0 20px;
-    }
-    .open-btn {
-      display: inline-block;
-      padding: 12px 26px;
-      border: 1px solid var(--gold);
+      padding: 15px 34px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #7a1932, #4a0718);
-      color: var(--gold-light);
-      font: 11px Arial, sans-serif;
-      letter-spacing: 2px;
+      font: 500 13px/1 Arial, sans-serif;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
-      animation: pulse 2s infinite;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+    .modern-enter-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(92, 13, 36, 0.9);
+      border-color: var(--gold-light);
+    }
+    .modern-enter-btn:active {
+      transform: scale(0.97);
     }
 
     /* 2. Full-Screen Character Video Stage */
@@ -286,14 +261,9 @@
 </head>
 <body>
 
-  <!-- 1. Touch-to-Enter Cover -->
-  <section class="cover-stage" id="coverStage">
-    <div class="cover-box" id="enterBtn" role="button" tabindex="0">
-      <div class="eyebrow">With the blessings of our families</div>
-      <h1 class="cover-names">Naveen <span class="amp">&amp;</span> Preethi</h1>
-      <div class="date-line">09 &middot; 05 &middot; 2027</div>
-      <span class="open-btn">Tap to Enter</span>
-    </div>
+  <!-- 1. Modern Button Only Cover -->
+  <section class="cover-stage" id="coverStage" aria-label="Open invitation">
+    <button class="modern-enter-btn" id="enterBtn" type="button">Open Invitation</button>
   </section>
 
   <!-- 2. Character Door-Opening Video Stage -->
@@ -378,9 +348,6 @@
     }
 
     enterBtn.addEventListener('click', startInvitation);
-    enterBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') startInvitation();
-    });
 
     // Falling petals
     const petals = document.getElementById('petals');
