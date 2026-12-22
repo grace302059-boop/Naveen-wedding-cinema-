@@ -71,7 +71,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px 16px 82px;
+      padding: 16px;
       background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 65%, #21030c 100%);
       text-align: center;
       overflow-y: auto;
@@ -159,14 +159,14 @@
 
     /* Page 3 & 4: Compact Family GIFs + Further Shifted & Larger Details */
     .page-frame {
-      padding: 14px 10px 82px;
+      padding: 14px 10px;
       background: radial-gradient(circle at center, #3b0514 0%, #160107 100%);
       flex-direction: column;
     }
     .frame-canvas {
       position: relative;
       width: min(410px, 96vw);
-      height: min(650px, 76dvh);
+      height: min(670px, 82dvh);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
@@ -218,28 +218,6 @@
       line-height: 1.42;
       margin-bottom: 0;
     }
-
-    /* Universal Bottom Back / Next Bar */
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      width: min(440px, 92vw);
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 181, 109, 0.55);
-      background: rgba(24, 3, 9, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-    }
-    .bottom-nav.show { display: flex; }
 
     .tag {
       font: 11px Arial, sans-serif;
@@ -294,7 +272,7 @@
     .gallery-stage {
       position: relative;
       width: 100%;
-      height: min(370px, 49dvh);
+      height: min(390px, 52dvh);
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(217, 181, 109, 0.65);
@@ -319,14 +297,14 @@
 
     /* Page 7: Full-width readable 56552.gif (all edges visible) + Centered Animated Invite */
     .page-last-gif {
-      padding: 14px 10px 82px;
+      padding: 14px 10px;
       background: radial-gradient(circle at center, #3b0514 0%, #160107 100%);
       flex-direction: column;
     }
     .last-gif-wrap {
       position: relative;
       width: min(680px, 96vw);
-      height: min(460px, 64dvh);
+      height: min(500px, 70dvh);
       border-radius: 20px;
       border: 1.5px solid var(--gold);
       overflow: hidden;
@@ -461,18 +439,6 @@
     }
     .btn.secondary { background: rgba(24, 3, 9, 0.8); }
 
-    .back-link {
-      background: none;
-      border: none;
-      color: #f4dcae;
-      font: 11.5px Arial, sans-serif;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
     .status {
       margin-top: 12px;
       min-height: 18px;
@@ -488,9 +454,9 @@
   </div>
 
   <main class="book-stage">
-    <!-- Page 1: Video -->
+    <!-- Page 1: Video (muted; Wedding Bells.mp3 plays from Page 1 onwards) -->
     <section class="page page-video active" id="page1">
-      <video id="mainVideo" src="video.mp4" playsinline preload="auto"></video>
+      <video id="mainVideo" src="video.mp4" playsinline muted preload="auto"></video>
     </section>
     <button class="press-btn" id="pressBtn" type="button">Press</button>
 
@@ -598,12 +564,6 @@
     </section>
   </main>
 
-  <!-- Universal Back & Next Bar (Pages 2 to 7) -->
-  <nav class="bottom-nav" id="bottomNav" aria-label="Page navigation">
-    <button class="back-link" id="navBackBtn" type="button">&larr; Back</button>
-    <button class="btn" id="navNextBtn" type="button">Next &rarr;</button>
-  </nav>
-
   <!-- Double Door Closing + Thank You Screen -->
   <div class="close-stage" id="closeStage">
     <div class="door door-left"></div>
@@ -625,9 +585,6 @@
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
     const pressBtn = document.getElementById('pressBtn');
-    const bottomNav = document.getElementById('bottomNav');
-    const navBackBtn = document.getElementById('navBackBtn');
-    const navNextBtn = document.getElementById('navNextBtn');
     const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
@@ -685,24 +642,24 @@
     function closeInvitation() {
       clearTimeout(autoCloseTimer);
       clearTimeout(doorTimer);
-      bottomNav.classList.remove('show');
       fadeMusic(0, 1200);
       closeStage.classList.remove('doors-closed');
       closeStage.classList.add('show');
       doorTimer = setTimeout(() => closeStage.classList.add('doors-closed'), 120);
     }
 
-    function updateNavBar(num) {
-      if (num === 1) {
-        bottomNav.classList.remove('show');
-        return;
-      }
-      bottomNav.classList.add('show');
-      navBackBtn.textContent = num === 2 ? 'Video' : '← Back';
-      navNextBtn.textContent = num === 7 ? 'Close' : 'Next →';
-    }
-
     function goPage(num) {
+      if (mainVideo) {
+        mainVideo.muted = true;
+        mainVideo.volume = 0;
+        if (num !== 1) mainVideo.pause();
+      }
+      if (music && music.paused && !closeStage.classList.contains('show')) {
+        music.muted = false;
+        music.volume = 1;
+        music.play().catch(() => {});
+      }
+
       currentPage = num;
       document.querySelectorAll('.page').forEach(p => {
         p.classList.remove('active', 'overlay-open');
@@ -711,7 +668,6 @@
       target.classList.add('active');
       pressBtn.classList.remove('show');
       closeStage.classList.remove('show', 'doors-closed');
-      updateNavBar(num);
 
       clearTimeout(fullTimer);
       clearTimeout(galleryTimer);
@@ -729,21 +685,19 @@
       }
     }
 
-    navBackBtn.addEventListener('click', () => {
-      if (currentPage === 2) goPage(1);
-      else if (currentPage > 2) goPage(currentPage - 1);
-    });
-
-    navNextBtn.addEventListener('click', () => {
-      if (currentPage < 7) goPage(currentPage + 1);
-      else closeInvitation();
-    });
-
     surpriseBtn.addEventListener('click', () => {
       surpriseStage.classList.add('hidden');
+
+      // Video audio off (no video music)
+      mainVideo.muted = true;
+      mainVideo.volume = 0;
+
+      // Play Wedding Bells.mp3 from Page 1 onwards
+      music.muted = false;
       music.volume = 1;
       music.currentTime = 0;
       music.play().catch(() => {});
+
       mainVideo.currentTime = 0;
       mainVideo.play().catch(() => pressBtn.classList.add('show'));
     });
@@ -758,10 +712,48 @@
 
     document.getElementById('reopenBtn').addEventListener('click', () => {
       closeStage.classList.remove('show', 'doors-closed');
+      music.muted = false;
       music.volume = 1;
       music.play().catch(() => {});
       goPage(2);
     });
+
+    // Normal Tap & Swipe Navigation (Pages 2 to 7, no Back/Next buttons)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.querySelector('.book-stage').addEventListener('touchstart', (e) => {
+      if (currentPage === 1 || closeStage.classList.contains('show')) return;
+      const t = e.changedTouches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+
+    document.querySelector('.book-stage').addEventListener('touchend', (e) => {
+      if (currentPage === 1 || closeStage.classList.contains('show')) return;
+      if (e.target.closest('a, button, .countdown, .venue-item')) return;
+
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0 && currentPage < 7) goPage(currentPage + 1);
+        else if (dx < 0 && currentPage === 7) closeInvitation();
+        else if (dx > 0 && currentPage > 2) goPage(currentPage - 1);
+        return;
+      }
+
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+        const half = window.innerWidth / 2;
+        if (t.clientX >= half) {
+          if (currentPage < 7) goPage(currentPage + 1);
+          else closeInvitation();
+        } else if (currentPage > 2) {
+          goPage(currentPage - 1);
+        }
+      }
+    }, { passive: true });
 
     // Countdown
     const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
