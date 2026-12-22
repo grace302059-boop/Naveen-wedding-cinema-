@@ -89,51 +89,6 @@
       display: block;
     }
 
-    /* Fullscreen Direct Family Pages (No box) */
-    .page-full {
-      padding: 0;
-      background: #140107;
-    }
-    .full-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      transform: scale(1.04);
-      transition: transform 1.8s ease;
-    }
-    .page-full.overlay-open .full-photo {
-      transform: scale(1);
-    }
-    .full-fade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(20, 1, 7, 0.92) 0%,
-        rgba(33, 3, 12, 0.52) 38%,
-        rgba(20, 1, 7, 0.05) 72%
-      );
-      pointer-events: none;
-    }
-    .direct-details {
-      position: relative;
-      z-index: 2;
-      align-self: flex-end;
-      width: min(640px, 94vw);
-      padding: 0 12px 34px;
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .page-full.overlay-open .direct-details {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .press-btn {
       position: fixed;
       left: 50%;
@@ -202,6 +157,69 @@
       color: var(--gold-light);
     }
 
+    /* Page 3 & 4: Framed Family GIFs with details inside right-side golden frame */
+    .page-frame {
+      padding: 0;
+      background: #1a0208;
+    }
+    .frame-canvas {
+      position: relative;
+      width: min(460px, 100vw);
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .frame-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .frame-details {
+      position: absolute;
+      top: 23%;
+      right: 6%;
+      width: 49%;
+      max-height: 54%;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateX(22px) scale(0.96);
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-frame.overlay-open .frame-details {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    .frame-details .tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .frame-details .person-name {
+      font-size: clamp(18px, 4.5vw, 26px);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .frame-details .parents {
+      font-size: 12px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .frame-details .address {
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .frame-details .btn {
+      padding: 8px 14px;
+      font-size: 10px;
+    }
+
     .tag {
       font: 11px Arial, sans-serif;
       letter-spacing: 3px;
@@ -211,7 +229,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
     .person-name {
-      font-size: clamp(26px, 6vw, 38px);
+      font-size: clamp(24px, 5.5vw, 34px);
       font-weight: normal;
       color: #fff6e2;
       margin: 0 0 6px;
@@ -220,15 +238,15 @@
     .parents {
       font-style: italic;
       color: var(--gold-light);
-      font-size: 15px;
+      font-size: 14px;
       margin: 0 0 8px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .address {
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--cream);
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
@@ -262,15 +280,14 @@
       background: #170208;
       margin: 12px 0;
     }
-    .gallery-stage img,
-    .gallery-stage video {
+    .gallery-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
+      transition: opacity 0.6s ease;
     }
-    .gallery-stage img { transition: opacity 0.6s ease; }
     .gallery-caption {
       font: 12px Arial, sans-serif;
       letter-spacing: 1.8px;
@@ -279,36 +296,48 @@
       margin: 6px 0 14px;
     }
 
-    /* Combined Final Invite */
-    .combined-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 12px 0 14px;
-      text-align: left;
+    /* Page 7: Fullscreen 56552.gif + Centered Animated Transparent Invite */
+    .page-last-gif {
+      padding: 0;
+      background: #160107;
     }
-    .combined-box {
-      border: 1px solid rgba(217, 181, 109, 0.5);
-      border-radius: 14px;
-      padding: 12px;
-      background: rgba(18, 2, 7, 0.55);
+    .page-last-gif img {
+      width: 100%;
+      height: 100dvh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
-    .combined-box h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: normal;
-      color: var(--gold-light);
+    .last-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(22, 1, 7, 0.35) 0%, rgba(22, 1, 7, 0.72) 100%);
+      pointer-events: none;
     }
-    .combined-box p {
-      margin: 0;
-      font-size: 12.5px;
+    .last-center-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      width: min(560px, 90vw);
+      padding: 22px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(246, 226, 179, 0.55);
+      background: rgba(33, 3, 12, 0.42);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      color: #fff6e2;
+      font-size: clamp(18px, 4.6vw, 28px);
       line-height: 1.45;
+      text-align: center;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translate(-50%, -25%);
+      transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .invite-blessing {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #fff3d6;
-      margin: 10px 0 16px;
+    .page-last-gif.overlay-open .last-center-text {
+      opacity: 1;
+      transform: translate(-50%, -50%);
     }
 
     /* Close Overlay */
@@ -328,6 +357,13 @@
     .close-stage.show {
       display: flex;
       opacity: 1;
+    }
+
+    .invite-blessing {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #fff3d6;
+      margin: 10px 0 16px;
     }
 
     .actions, .nav-row {
@@ -371,10 +407,6 @@
       font: 12px Arial, sans-serif;
       color: var(--gold-light);
     }
-
-    @media (max-width: 640px) {
-      .combined-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -411,40 +443,44 @@
       </div>
     </section>
 
-    <!-- Page 3: Fullscreen Groom Family + Direct Details -->
-    <section class="page page-full" id="page3">
-      <img class="full-photo" src="56404.gif" alt="Groom's family" />
-      <div class="full-fade"></div>
-      <div class="direct-details">
-        <div class="tag">Groom&apos;s Family</div>
-        <h2 class="person-name">Naveen N. J.</h2>
-        <p class="parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
-        <p class="address">
-          Nedumpillychal House, Peechingachira - Kollampady Road,<br />
-          Kaninadu, Opp. Ayyankuzhi Temple, Kaninadu P.O., Ernakulam
-        </p>
-        <div class="nav-row">
-          <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
-          <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
+    <!-- Page 3: Groom's Family (56522.gif) -->
+    <section class="page page-frame" id="page3">
+      <div class="frame-canvas">
+        <img src="56522.gif" alt="Groom's family" />
+        <div class="frame-details">
+          <div class="tag">Groom&apos;s Family</div>
+          <h2 class="person-name">Naveen N. J.</h2>
+          <p class="parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
+          <p class="address">
+            Nedumpillychal House,<br />
+            Peechingachira - Kollampady Rd,<br />
+            Kaninadu, Ernakulam
+          </p>
+          <div class="nav-row">
+            <button class="back-link" onclick="goPage(2)" type="button">&larr; Back</button>
+            <button class="btn" onclick="goPage(4)" type="button">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Page 4: Fullscreen Bride Family + Direct Details -->
-    <section class="page page-full" id="page4">
-      <img class="full-photo" src="56403.gif" alt="Bride's family" />
-      <div class="full-fade"></div>
-      <div class="direct-details">
-        <div class="tag">Bride&apos;s Family</div>
-        <h2 class="person-name">R. Preethi Vinitha</h2>
-        <p class="parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
-        <p class="address">
-          9/250 B' Type, 48th Street, Sidco Nagar,<br />
-          Villivakkam, Chennai &ndash; 600049, Tamil Nadu
-        </p>
-        <div class="nav-row">
-          <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
-          <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
+    <!-- Page 4: Bride's Family (56520.gif) -->
+    <section class="page page-frame" id="page4">
+      <div class="frame-canvas">
+        <img src="56520.gif" alt="Bride's family" />
+        <div class="frame-details">
+          <div class="tag">Bride&apos;s Family</div>
+          <h2 class="person-name">R. Preethi Vinitha</h2>
+          <p class="parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
+          <p class="address">
+            9/250 B' Type, 48th Street,<br />
+            Sidco Nagar, Villivakkam,<br />
+            Chennai &ndash; 600049
+          </p>
+          <div class="nav-row">
+            <button class="back-link" onclick="goPage(3)" type="button">&larr; Back</button>
+            <button class="btn" onclick="goPage(5)" type="button">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
@@ -486,9 +522,9 @@
         <div class="tag">Memories</div>
         <h2 class="person-name" style="margin-bottom:4px;">Gallery</h2>
         <div class="gallery-stage">
-          <img id="galleryImg" src="56404.gif" alt="Gallery photo" />
+          <img id="galleryImg" src="55833.jpg" alt="Gallery photo" />
         </div>
-        <div class="gallery-caption" id="galleryCaption">Groom&apos;s Family</div>
+        <div class="gallery-caption" id="galleryCaption">Memories 1</div>
         <div class="nav-row">
           <button class="back-link" onclick="goPage(5)" type="button">&larr; Back</button>
           <button class="btn" onclick="goPage(7)" type="button">Final Invite &rarr;</button>
@@ -496,36 +532,12 @@
       </div>
     </section>
 
-    <!-- Page 7: Closing Video + Combined Family Invite -->
-    <section class="page" id="page7">
-      <div class="venue-card">
-        <div class="tag">Together With Our Families</div>
-        <h2 class="names">Naveen <span class="amp">&amp;</span> Preethi</h2>
-        <div class="date-sub">Sunday &middot; 09 May 2027 &middot; 11:00 AM</div>
-
-        <div class="gallery-stage" style="height: min(320px, 42dvh);">
-          <video id="closingVideo" src="video_1.mp4" playsinline muted preload="metadata"></video>
-        </div>
-
-        <div class="combined-grid">
-          <div class="combined-box">
-            <h3>Groom&apos;s Family</h3>
-            <p><strong>Naveen N. J.</strong><br />S/o Late Mr. Johnson &amp; Late Mrs. Grateena<br />Kaninadu, Ernakulam</p>
-          </div>
-          <div class="combined-box">
-            <h3>Bride&apos;s Family</h3>
-            <p><strong>R. Preethi Vinitha</strong><br />D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan<br />Villivakkam, Chennai</p>
-          </div>
-        </div>
-
-        <p class="invite-blessing">
-          Cordially invite you and your family to share in the joy of our wedding and bless us with your prayers.
-        </p>
-
-        <div class="actions">
-          <button class="btn" id="closeInviteBtn" type="button">Close Invitation</button>
-          <button class="btn secondary" onclick="goPage(2)" type="button">Countdown</button>
-        </div>
+    <!-- Page 7: 56552.gif + Centered Animated Transparent Invite -->
+    <section class="page page-last-gif" id="page7">
+      <img src="56552.gif" alt="Families together" />
+      <div class="last-vignette"></div>
+      <div class="last-center-text">
+        Two families, one heart &mdash; we invite you to celebrate our marriage with us.
       </div>
     </section>
   </main>
@@ -548,10 +560,7 @@
     const surpriseStage = document.getElementById('surpriseStage');
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
-    const closingVideo = document.getElementById('closingVideo');
     const pressBtn = document.getElementById('pressBtn');
-    const page3 = document.getElementById('page3');
-    const page4 = document.getElementById('page4');
     const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
@@ -560,8 +569,9 @@
     let autoCloseTimer = null;
 
     const gallerySlides = [
-      { src: '56404.gif', caption: "Groom's Family" },
-      { src: '56403.gif', caption: "Bride's Family" }
+      { src: '55833.jpg', caption: 'Memories 1' },
+      { src: '55838.jpg', caption: 'Memories 2' },
+      { src: '55844.jpg', caption: 'Memories 3' }
     ];
 
     function fadeMusic(targetVol, durationMs = 900) {
@@ -620,18 +630,14 @@
       clearTimeout(galleryTimer);
       clearTimeout(autoCloseTimer);
 
-      closingVideo.pause();
-      closingVideo.onended = null;
-
-      if (num === 3 || num === 4) {
-        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 1050);
+      if (num === 3 || num === 4 || num === 7) {
+        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 1000);
       } else if (num === 6) {
         startAutoGallery();
-      } else if (num === 7) {
-        closingVideo.currentTime = 0;
-        closingVideo.play().catch(() => {});
-        closingVideo.onended = () => closeInvitation();
-        autoCloseTimer = setTimeout(closeInvitation, 18000);
+      }
+
+      if (num === 7) {
+        autoCloseTimer = setTimeout(closeInvitation, 9000);
       }
     }
 
@@ -652,7 +658,6 @@
     mainVideo.addEventListener('ended', () => pressBtn.classList.add('show'));
     pressBtn.addEventListener('click', () => goPage(2));
 
-    document.getElementById('closeInviteBtn').addEventListener('click', closeInvitation);
     document.getElementById('reopenBtn').addEventListener('click', () => {
       closeStage.classList.remove('show');
       music.volume = 1;
