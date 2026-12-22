@@ -12,7 +12,6 @@
       --gold: #d9b56d;
       --gold-light: #f6e2b3;
       --cream: #fff8eb;
-      --ink: #4b2630;
     }
 
     * { box-sizing: border-box; }
@@ -29,7 +28,38 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Book Stage */
+    /* 1. Surprise Button Screen */
+    .surprise-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, #5c0d24 0%, #2b040f 70%, #160107 100%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .surprise-stage.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .surprise-btn {
+      appearance: none;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 16px 38px;
+      background: linear-gradient(135deg, #871c37, #4a0718);
+      color: var(--gold-light);
+      font: 500 14px/1 Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease;
+    }
+    .surprise-btn:active { transform: scale(0.96); }
+
+    /* 2. Book Stage */
     .book-stage {
       position: relative;
       width: 100%;
@@ -53,7 +83,6 @@
     .page-video {
       z-index: 2;
       background: #000;
-      cursor: pointer;
     }
     .page-video video {
       width: 100%;
@@ -67,40 +96,43 @@
       pointer-events: none;
     }
 
-    /* Subtle tap pill over video (no big box / no scroll) */
-    .tap-pill {
+    /* Press Button (appears only near video ending) */
+    .press-btn {
       position: fixed;
       left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%);
-      z-index: 5;
-      padding: 12px 26px;
+      bottom: 34px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 10;
+      appearance: none;
+      border: 1.5px solid var(--gold);
       border-radius: 999px;
-      border: 1px solid rgba(246, 226, 179, 0.75);
-      background: rgba(33, 3, 12, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 15px 36px;
+      background: linear-gradient(135deg, #871c37, #4a0718);
       color: var(--gold-light);
-      font: 500 12px/1 Arial, sans-serif;
-      letter-spacing: 2.4px;
+      font: 600 13px/1 Arial, sans-serif;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      pointer-events: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-    .page-video.flipped ~ .tap-pill {
+      cursor: pointer;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+    .press-btn.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* Page 2: Big Countdown + Save Date */
+    /* Page 2: Countdown Only */
     .page-countdown {
       z-index: 1;
       display: grid;
       place-items: center;
       padding: 24px 16px;
-      background:
-        radial-gradient(circle at top, rgba(125, 28, 53, 0.72) 0%, rgba(61, 6, 22, 0.9) 62%, rgba(33, 3, 12, 0.98) 100%),
-        url("video.mp4");
+      background: radial-gradient(circle at top, #7d1c35 0%, #3d0616 65%, #21030c 100%);
       text-align: center;
       opacity: 0;
       transform: translateX(36px);
@@ -114,27 +146,20 @@
 
     .card {
       width: min(560px, 94vw);
-      padding: 36px 22px 32px;
+      padding: 40px 22px 36px;
       border-radius: 22px;
       border: 1.5px solid var(--gold);
       outline: 1px solid rgba(217, 181, 109, 0.4);
       outline-offset: 7px;
-      background: linear-gradient(165deg, rgba(74, 7, 24, 0.86), rgba(28, 4, 10, 0.95));
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.88), rgba(28, 4, 10, 0.96));
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-    }
-
-    .eyebrow {
-      font: 11px Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-light);
     }
 
     .names {
       font-size: clamp(28px, 7vw, 44px);
       font-weight: normal;
       color: #fff3d6;
-      margin: 10px 0 6px;
+      margin: 0 0 8px;
       line-height: 1.15;
     }
     .names .amp { color: var(--gold); font-style: italic; }
@@ -143,25 +168,24 @@
       font: 12.5px Arial, sans-serif;
       letter-spacing: 2.5px;
       color: #f4dcae;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
-    /* Big Countdown */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, minmax(66px, 1fr));
       gap: 10px;
-      margin: 14px 0 24px;
+      margin: 14px 0 26px;
     }
     .countdown div {
-      padding: 16px 8px;
+      padding: 18px 8px;
       border-radius: 12px;
       border: 1px solid var(--gold);
-      background: rgba(18, 2, 7, 0.82);
+      background: rgba(18, 2, 7, 0.84);
     }
     .countdown strong {
       display: block;
-      font-size: clamp(30px, 8vw, 46px);
+      font-size: clamp(32px, 8.5vw, 48px);
       font-weight: normal;
       line-height: 1.05;
       color: #fff5dc;
@@ -174,66 +198,42 @@
       color: var(--gold-light);
     }
 
-    .venue-line {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--cream);
-      margin: 0 0 22px;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .btn {
       appearance: none;
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 12px 20px;
+      padding: 13px 26px;
       background: linear-gradient(135deg, #871c37, #4a0718);
       color: #fff4dc;
-      font: 500 11.5px/1 Arial, sans-serif;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .btn.secondary {
-      background: rgba(24, 3, 9, 0.72);
-    }
-
-    .back-link {
-      margin-top: 18px;
-      background: none;
-      border: none;
-      color: #e7c98f;
-      font: 11px Arial, sans-serif;
-      letter-spacing: 1.6px;
+      font: 500 12px/1 Arial, sans-serif;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
   </style>
 </head>
 <body>
 
+  <!-- 1. Surprise Button Only -->
+  <div class="surprise-stage" id="surpriseStage">
+    <button class="surprise-btn" id="surpriseBtn" type="button">Surprise</button>
+  </div>
+
+  <!-- 2. Book Stage -->
   <main class="book-stage" id="bookStage">
     <!-- Page 1: Video -->
-    <section class="page page-video" id="pageVideo" role="button" tabindex="0" aria-label="Turn page to countdown">
-      <video id="mainVideo" src="video.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <section class="page page-video" id="pageVideo">
+      <video id="mainVideo" src="video.mp4" playsinline preload="auto"></video>
     </section>
-    <div class="tap-pill" id="tapPill">Tap to Turn Page</div>
 
-    <!-- Page 2: Big Countdown + Save Date -->
+    <!-- Press Button (appears near ending) -->
+    <button class="press-btn" id="pressBtn" type="button">Press</button>
+
+    <!-- Page 2: Countdown Only -->
     <section class="page page-countdown" id="pageCountdown" aria-label="Wedding countdown">
       <div class="card">
-        <div class="eyebrow">Wedding Countdown</div>
         <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
-        <div class="date-sub">Sunday &middot; 09 May 2027 &middot; 11:00 AM</div>
+        <div class="date-sub">09 &middot; 05 &middot; 2027 &middot; 11:00 AM</div>
 
         <div class="countdown">
           <div><strong id="days">---</strong><small>DAYS</small></div>
@@ -242,54 +242,60 @@
           <div><strong id="seconds">--</strong><small>SEC</small></div>
         </div>
 
-        <p class="venue-line">
-          St. Joseph the Worker Roman Catholic Church, Ambalamugal<br />
-          Reception Lunch at 1:00 PM &middot; Community Hall, Karimugal
-        </p>
-
-        <div class="actions">
-          <button class="btn" id="saveDateBtn" type="button">Save Date</button>
-          <a class="btn secondary" id="gcalLink" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding:+Naveen+N.+J.+%26+R.+Preethi+Vinitha&dates=20270509T053000Z/20270509T093000Z&details=Holy+Mass+at+11:00+AM,+Reception+Lunch+at+1:00+PM&location=St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal,+Ernakulam">Google Calendar</a>
-          <button class="btn secondary" id="musicBtn" type="button">Play Music</button>
-        </div>
-
-        <button class="back-link" id="backToVideoBtn" type="button">&larr; Back to Video</button>
+        <button class="btn" id="saveDateBtn" type="button">Save Date</button>
       </div>
     </section>
   </main>
 
-  <audio id="music" loop preload="none">
+  <audio id="music" loop preload="auto">
     <source src="tum-tum.mp3" type="audio/mpeg" />
   </audio>
 
   <script>
+    const surpriseStage = document.getElementById('surpriseStage');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const mainVideo = document.getElementById('mainVideo');
+    const pressBtn = document.getElementById('pressBtn');
     const pageVideo = document.getElementById('pageVideo');
     const pageCountdown = document.getElementById('pageCountdown');
-    const mainVideo = document.getElementById('mainVideo');
-    const backToVideoBtn = document.getElementById('backToVideoBtn');
     const saveDateBtn = document.getElementById('saveDateBtn');
     const music = document.getElementById('music');
-    const musicBtn = document.getElementById('musicBtn');
 
-    function turnPage() {
+    let pressShown = false;
+
+    function showPressButton() {
+      if (!pressShown) {
+        pressShown = true;
+        pressBtn.classList.add('show');
+      }
+    }
+
+    surpriseBtn.addEventListener('click', () => {
+      surpriseStage.classList.add('hidden');
+      music.currentTime = 0;
+      music.play().catch(() => {});
+      mainVideo.currentTime = 0;
+      mainVideo.play().catch(() => {
+        showPressButton();
+      });
+    });
+
+    // Show "Press" button in the last 1.5 seconds of the video
+    mainVideo.addEventListener('timeupdate', () => {
+      if (!mainVideo.duration || !isFinite(mainVideo.duration)) return;
+      if (mainVideo.duration - mainVideo.currentTime <= 1.5) {
+        showPressButton();
+      }
+    });
+
+    mainVideo.addEventListener('ended', showPressButton);
+
+    // Turn book page to countdown only
+    pressBtn.addEventListener('click', () => {
+      pressBtn.classList.remove('show');
       pageVideo.classList.add('flipped');
       pageCountdown.classList.add('active');
-      music.play().then(() => {
-        musicBtn.textContent = 'Pause Music';
-      }).catch(() => {});
-    }
-
-    function turnBack() {
-      pageCountdown.classList.remove('active');
-      pageVideo.classList.remove('flipped');
-      mainVideo.play().catch(() => {});
-    }
-
-    pageVideo.addEventListener('click', turnPage);
-    pageVideo.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') turnPage();
     });
-    backToVideoBtn.addEventListener('click', turnBack);
 
     // Countdown to May 9, 2027, 11:00 AM IST
     const wedding = new Date('2027-05-09T11:00:00+05:30').getTime();
@@ -303,7 +309,7 @@
     tick();
     setInterval(tick, 1000);
 
-    // Save Date (.ics file for iPhone / Android Calendar)
+    // Save Date (.ics file)
     saveDateBtn.addEventListener('click', () => {
       const ics = [
         'BEGIN:VCALENDAR',
@@ -311,12 +317,11 @@
         'PRODID:-//Naveen & Preethi Wedding//EN',
         'BEGIN:VEVENT',
         'UID:naveen-preethi-20270509@wedding',
-        'DTSTAMP:20261222T095200Z',
+        'DTSTAMP:20261222T100000Z',
         'DTSTART:20270509T053000Z',
         'DTEND:20270509T093000Z',
         'SUMMARY:Wedding: Naveen N. J. & R. Preethi Vinitha',
         'LOCATION:St. Joseph the Worker Roman Catholic Church, Ambalamugal, Ernakulam',
-        'DESCRIPTION:Holy Mass at 11:00 AM. Reception Lunch at 1:00 PM at Community Hall, Karimugal.',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -330,21 +335,6 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-    });
-
-    // Music toggle
-    musicBtn.addEventListener('click', async () => {
-      try {
-        if (music.paused) {
-          await music.play();
-          musicBtn.textContent = 'Pause Music';
-        } else {
-          music.pause();
-          musicBtn.textContent = 'Play Music';
-        }
-      } catch (e) {
-        musicBtn.textContent = 'Add Music File';
-      }
     });
   </script>
 </body>
