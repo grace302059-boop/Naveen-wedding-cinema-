@@ -235,7 +235,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Shared Detail Pages (Page 3 Groom & Page 4 Bride) */
+    /* Shared Detail Pages (Page 3 Groom Family & Page 4 Bride Family) */
     .page-person {
       display: grid;
       place-items: center;
@@ -482,14 +482,14 @@
       </div>
     </section>
 
-    <!-- Page 3: Groom Photo -> Shifts Beside Groom Details -->
-    <section class="page page-person page-groom" id="pageGroom" aria-label="Groom details">
+    <!-- Page 3: Groom Family Photo -> Shifts Beside Groom Details -->
+    <section class="page page-person page-groom" id="pageGroom" aria-label="Groom family details">
       <div class="person-stage" id="groomStage">
         <div class="photo-box">
-          <img class="person-photo" src="56404.gif" alt="Groom sister family" />
+          <img class="person-photo" src="56404.gif" alt="Groom's family" />
         </div>
         <div class="details-panel" id="groomDetails">
-          <div class="person-tag">The Groom</div>
+          <div class="person-tag">Groom&apos;s Family</div>
           <h2 class="person-name">Naveen N. J.</h2>
           <p class="person-parents">S/o Late Mr. Johnson &amp; Late Mrs. Grateena</p>
           <p class="person-address">
@@ -504,14 +504,14 @@
       </div>
     </section>
 
-    <!-- Page 4: Bride GIF -> Shifts Beside Bride Details -->
-    <section class="page page-person page-bride" id="pageBride" aria-label="Bride details">
+    <!-- Page 4: Bride Family GIF -> Shifts Beside Bride Details -->
+    <section class="page page-person page-bride" id="pageBride" aria-label="Bride family details">
       <div class="person-stage" id="brideStage">
         <div class="photo-box">
-          <img class="person-photo" src="56403.gif" alt="Bride brother and sister" />
+          <img class="person-photo" src="56403.gif" alt="Bride's family" />
         </div>
         <div class="details-panel" id="brideDetails">
-          <div class="person-tag">The Bride</div>
+          <div class="person-tag">Bride&apos;s Family</div>
           <h2 class="person-name">R. Preethi Vinitha</h2>
           <p class="person-parents">D/o Mrs. Anne Rajan &amp; Late Mr. Irudaya Rajan</p>
           <p class="person-address">
@@ -645,7 +645,7 @@
       pageCountdown.classList.add('active');
     });
 
-    // Page 2 -> Page 3 (Groom)
+    // Page 2 -> Page 3 (Groom's Family)
     toGroomBtn.addEventListener('click', () => {
       resetGroomAnim();
       pageCountdown.classList.add('flipped');
@@ -667,7 +667,7 @@
       pageCountdown.classList.remove('flipped');
     });
 
-    // Page 3 -> Page 4 (Bride)
+    // Page 3 -> Page 4 (Bride's Family)
     toBrideBtn.addEventListener('click', () => {
       resetBrideAnim();
       pageGroom.classList.add('flipped');
