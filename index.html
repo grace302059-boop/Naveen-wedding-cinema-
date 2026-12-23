@@ -479,7 +479,7 @@
       <video id="mainVideo" src="video.mp4" playsinline muted preload="auto"></video>
     </section>
 
-    <!-- Page 2: Countdown & Reminder -->
+    <!-- Page 2: Countdown & Reminder (original 5.5s auto-advance) -->
     <section class="page page-bg-couple" id="page2">
       <div class="card">
         <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
@@ -533,7 +533,7 @@
       </div>
     </section>
 
-    <!-- Page 5: Venues & WhatsApp RSVP (pause auto-advance until user taps/swipes) -->
+    <!-- Page 5: Venues & WhatsApp RSVP (pauses until Next / tap / swipe, then auto to end) -->
     <section class="page page-bg-couple" id="page5">
       <div class="venue-card">
         <div class="tag">Save The Moment</div>
@@ -555,6 +555,10 @@
         <div class="actions">
           <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 8138089609</a>
           <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!">WhatsApp 9946575299</a>
+        </div>
+
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn" id="locationNextBtn" type="button">Next &rarr;</button>
         </div>
       </div>
     </section>
@@ -652,7 +656,7 @@
         idx++;
         if (idx < gallerySlides.length) {
           galleryTimer = setTimeout(showSlide, 2600);
-        } else if (autoAdvanceStarted) {
+        } else {
           galleryTimer = setTimeout(() => goPage(7), 2800);
         }
       }
@@ -677,9 +681,9 @@
       if (num === 2) {
         autoPageTimer = setTimeout(() => goPage(3), 5500);
       } else if (num === 3 || num === 4) {
-        autoPageTimer = setTimeout(() => goPage(num + 1), 6500);
+        autoPageTimer = setTimeout(() => goPage(num + 1), 3500);
       } else if (num === 5) {
-        // Location page stays until user taps/swipes to advance
+        // Pauses on Location until Next / tap / swipe
       } else if (num === 7) {
         autoCloseTimer = setTimeout(closeInvitation, 10000);
       }
@@ -711,7 +715,9 @@
       clearTimeout(autoCloseTimer);
       clearTimeout(doorTimer);
 
-      if (num === 3 || num === 4 || num === 7) {
+      if (num === 3 || num === 4) {
+        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 450);
+      } else if (num === 7) {
         fullTimer = setTimeout(() => target.classList.add('overlay-open'), 950);
       } else if (num === 6) {
         startAutoGallery();
@@ -742,6 +748,11 @@
       }
     });
 
+    document.getElementById('locationNextBtn').addEventListener('click', () => {
+      autoAdvanceStarted = true;
+      goPage(6);
+    });
+
     document.getElementById('reopenBtn').addEventListener('click', () => {
       autoAdvanceStarted = true;
       closeStage.classList.remove('show', 'doors-closed');
@@ -751,7 +762,7 @@
       goPage(2);
     });
 
-    // Touch / Swipe Navigation (Location page 5 advances on user interaction)
+    // Touch / Swipe Navigation
     let touchStartX = 0;
     let touchStartY = 0;
 
@@ -771,17 +782,26 @@
       const dy = t.clientY - touchStartY;
 
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        if (dx < 0 && currentPage < 7) goPage(currentPage + 1);
-        else if (dx < 0 && currentPage === 7) closeInvitation();
-        else if (dx > 0 && currentPage > 2) goPage(currentPage - 1);
+        if (dx < 0 && currentPage < 7) {
+          if (currentPage === 5) autoAdvanceStarted = true;
+          goPage(currentPage + 1);
+        } else if (dx < 0 && currentPage === 7) {
+          closeInvitation();
+        } else if (dx > 0 && currentPage > 2) {
+          goPage(currentPage - 1);
+        }
         return;
       }
 
       if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
         const half = window.innerWidth / 2;
         if (t.clientX >= half) {
-          if (currentPage < 7) goPage(currentPage + 1);
-          else closeInvitation();
+          if (currentPage < 7) {
+            if (currentPage === 5) autoAdvanceStarted = true;
+            goPage(currentPage + 1);
+          } else {
+            closeInvitation();
+          }
         } else if (currentPage > 2) {
           goPage(currentPage - 1);
         }
