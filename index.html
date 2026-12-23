@@ -78,6 +78,45 @@
     }
     .page.active { display: flex; }
 
+    /* Transparent couple background for Page 2 (Timer) & Page 5 (Location) */
+    .page-bg-couple {
+      position: fixed;
+      isolation: isolate;
+    }
+    .page-bg-couple::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url("56543.png") center top / cover no-repeat;
+      opacity: 0.34;
+      filter: saturate(0.95) contrast(1.05);
+      pointer-events: none;
+    }
+    .page-bg-couple::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(33, 3, 12, 0.72) 0%,
+        rgba(74, 7, 24, 0.56) 50%,
+        rgba(22, 1, 7, 0.84) 100%
+      );
+      pointer-events: none;
+    }
+    .page-bg-couple > * {
+      position: relative;
+      z-index: 2;
+    }
+    .page-bg-couple .card,
+    .page-bg-couple .venue-card {
+      background: linear-gradient(165deg, rgba(74, 7, 24, 0.72), rgba(28, 4, 10, 0.82));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
     .page-video {
       padding: 0;
       background: #000;
@@ -88,25 +127,6 @@
       object-fit: cover;
       display: block;
     }
-
-    .press-btn {
-      position: fixed;
-      left: 50%;
-      bottom: 32px;
-      transform: translateX(-50%);
-      z-index: 60;
-      display: none;
-      border: 1.5px solid var(--gold);
-      border-radius: 999px;
-      padding: 15px 36px;
-      background: linear-gradient(135deg, #871c37, #4a0718);
-      color: var(--gold-light);
-      font: 600 13px/1 Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .press-btn.show { display: block; }
 
     /* Cards */
     .card, .venue-card {
@@ -458,10 +478,9 @@
     <section class="page page-video active" id="page1">
       <video id="mainVideo" src="video.mp4" playsinline muted preload="auto"></video>
     </section>
-    <button class="press-btn" id="pressBtn" type="button">Press</button>
 
     <!-- Page 2: Countdown & Reminder -->
-    <section class="page" id="page2">
+    <section class="page page-bg-couple" id="page2">
       <div class="card">
         <h1 class="names">Naveen <span class="amp">&amp;</span> Preethi</h1>
         <div class="date-sub">09 &middot; 05 &middot; 2027 &middot; 11:00 AM</div>
@@ -514,8 +533,8 @@
       </div>
     </section>
 
-    <!-- Page 5: Venues & WhatsApp RSVP -->
-    <section class="page" id="page5">
+    <!-- Page 5: Venues & WhatsApp RSVP (pause auto-advance until user taps/swipes) -->
+    <section class="page page-bg-couple" id="page5">
       <div class="venue-card">
         <div class="tag">Save The Moment</div>
         <h2 class="person-name" style="margin-bottom:4px;">Venue &amp; RSVP</h2>
@@ -584,13 +603,14 @@
     const surpriseStage = document.getElementById('surpriseStage');
     const surpriseBtn = document.getElementById('surpriseBtn');
     const mainVideo = document.getElementById('mainVideo');
-    const pressBtn = document.getElementById('pressBtn');
     const closeStage = document.getElementById('closeStage');
     const music = document.getElementById('music');
 
     let currentPage = 1;
+    let autoAdvanceStarted = false;
     let fullTimer = null;
     let galleryTimer = null;
+    let autoPageTimer = null;
     let autoCloseTimer = null;
     let doorTimer = null;
 
@@ -632,7 +652,7 @@
         idx++;
         if (idx < gallerySlides.length) {
           galleryTimer = setTimeout(showSlide, 2600);
-        } else {
+        } else if (autoAdvanceStarted) {
           galleryTimer = setTimeout(() => goPage(7), 2800);
         }
       }
@@ -640,12 +660,29 @@
     }
 
     function closeInvitation() {
+      clearTimeout(autoPageTimer);
       clearTimeout(autoCloseTimer);
       clearTimeout(doorTimer);
       fadeMusic(0, 1200);
       closeStage.classList.remove('doors-closed');
       closeStage.classList.add('show');
       doorTimer = setTimeout(() => closeStage.classList.add('doors-closed'), 120);
+    }
+
+    function scheduleAutoAdvance(num) {
+      clearTimeout(autoPageTimer);
+      clearTimeout(autoCloseTimer);
+      if (!autoAdvanceStarted) return;
+
+      if (num === 2) {
+        autoPageTimer = setTimeout(() => goPage(3), 5500);
+      } else if (num === 3 || num === 4) {
+        autoPageTimer = setTimeout(() => goPage(num + 1), 6500);
+      } else if (num === 5) {
+        // Location page stays until user taps/swipes to advance
+      } else if (num === 7) {
+        autoCloseTimer = setTimeout(closeInvitation, 10000);
+      }
     }
 
     function goPage(num) {
@@ -666,11 +703,11 @@
       });
       const target = document.getElementById('page' + num);
       target.classList.add('active');
-      pressBtn.classList.remove('show');
       closeStage.classList.remove('show', 'doors-closed');
 
       clearTimeout(fullTimer);
       clearTimeout(galleryTimer);
+      clearTimeout(autoPageTimer);
       clearTimeout(autoCloseTimer);
       clearTimeout(doorTimer);
 
@@ -680,37 +717,33 @@
         startAutoGallery();
       }
 
-      if (num === 7) {
-        autoCloseTimer = setTimeout(closeInvitation, 10000);
-      }
+      scheduleAutoAdvance(num);
     }
 
     surpriseBtn.addEventListener('click', () => {
+      autoAdvanceStarted = true;
       surpriseStage.classList.add('hidden');
 
-      // Video audio off (no video music)
       mainVideo.muted = true;
       mainVideo.volume = 0;
 
-      // Play Wedding Bells.mp3 from Page 1 onwards
       music.muted = false;
       music.volume = 1;
       music.currentTime = 0;
       music.play().catch(() => {});
 
       mainVideo.currentTime = 0;
-      mainVideo.play().catch(() => pressBtn.classList.add('show'));
+      mainVideo.play().catch(() => goPage(2));
     });
 
-    mainVideo.addEventListener('timeupdate', () => {
-      if (mainVideo.duration && mainVideo.duration - mainVideo.currentTime <= 1.5) {
-        pressBtn.classList.add('show');
+    mainVideo.addEventListener('ended', () => {
+      if (autoAdvanceStarted && currentPage === 1) {
+        goPage(2);
       }
     });
-    mainVideo.addEventListener('ended', () => pressBtn.classList.add('show'));
-    pressBtn.addEventListener('click', () => goPage(2));
 
     document.getElementById('reopenBtn').addEventListener('click', () => {
+      autoAdvanceStarted = true;
       closeStage.classList.remove('show', 'doors-closed');
       music.muted = false;
       music.volume = 1;
@@ -718,7 +751,7 @@
       goPage(2);
     });
 
-    // Normal Tap & Swipe Navigation (Pages 2 to 7, no Back/Next buttons)
+    // Touch / Swipe Navigation (Location page 5 advances on user interaction)
     let touchStartX = 0;
     let touchStartY = 0;
 
