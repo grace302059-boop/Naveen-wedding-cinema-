@@ -177,7 +177,7 @@
       color: var(--gold-light);
     }
 
-    /* Page 3 & 4: Compact Family GIFs + Further Shifted & Larger Details */
+    /* Page 3 & 4: Compact Family GIFs + Clear Readable Details */
     .page-frame {
       padding: 14px 10px;
       background: radial-gradient(circle at center, #3b0514 0%, #160107 100%);
@@ -200,19 +200,23 @@
     }
     .frame-details {
       position: absolute;
-      top: 19%;
-      right: 0%;
-      width: 56%;
-      max-height: 62%;
-      padding: 10px 6px;
+      top: 18%;
+      right: 1%;
+      width: 58%;
+      max-height: 64%;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(24, 3, 9, 0.48);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       opacity: 0;
-      transform: translateX(36px) scale(0.96);
-      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(28px) scale(0.97);
+      transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .page-frame.overlay-open .frame-details {
       opacity: 1;
@@ -237,6 +241,12 @@
       font-size: clamp(12.5px, 3.2vw, 15px);
       line-height: 1.42;
       margin-bottom: 0;
+    }
+    .frame-details .tag,
+    .frame-details .person-name,
+    .frame-details .parents,
+    .frame-details .address {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .tag {
@@ -681,7 +691,7 @@
       if (num === 2) {
         autoPageTimer = setTimeout(() => goPage(3), 5500);
       } else if (num === 3 || num === 4) {
-        autoPageTimer = setTimeout(() => goPage(num + 1), 3500);
+        autoPageTimer = setTimeout(() => goPage(num + 1), 5500);
       } else if (num === 5) {
         // Pauses on Location until Next / tap / swipe
       } else if (num === 7) {
@@ -716,7 +726,7 @@
       clearTimeout(doorTimer);
 
       if (num === 3 || num === 4) {
-        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 450);
+        fullTimer = setTimeout(() => target.classList.add('overlay-open'), 250);
       } else if (num === 7) {
         fullTimer = setTimeout(() => target.classList.add('overlay-open'), 950);
       } else if (num === 6) {
